@@ -57,6 +57,19 @@
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', system-ui, sans-serif; background: #f6f5f1; }
     .font-arabic { font-family: 'Amiri Quran', 'Scheherazade New', serif; }
+    /* --- Al-Qur'an: tajwid & perkata --- */
+    .tj { transition: color .2s; }
+    .quran-end { color: #d97706; font-size: .85em; letter-spacing: 0; }
+    .wbw-chip { min-width: 60px; }
+    .tj-legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .q-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; font-size: 14px; line-height: 1; transition: all .15s; cursor: pointer; background: transparent; border: none; }
+    .q-icon-btn:hover { background: rgba(16,185,129,.12); transform: scale(1.12); }
+    .wbw-chip { cursor: pointer; }
+    .wbw-chip:hover { border-color: #10b981 !important; }
+    .quran-playing { background: rgba(16,185,129,.07); box-shadow: inset 0 0 0 2px rgba(16,185,129,.5); border-radius: 12px; }
+    .quran-flash { animation: quranFlash 2s ease; }
+    @keyframes quranFlash { 0% { background: rgba(217,119,6,.28); box-shadow: inset 0 0 0 2px rgba(217,119,6,.5); } 100% { background: transparent; box-shadow: none; } }
+    .q-bm-active { background: rgba(217,119,6,.14); }
     .card { background: #fff; border: 1px solid #ece9e0; border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
     .btn { display:inline-flex; align-items:center; gap:.5rem; font-weight:600; border-radius:.6rem; padding:.55rem .9rem; transition: all .15s; cursor:pointer; border:1px solid transparent; }
     .btn-primary { background:#065f46; color:#fff; }
@@ -199,6 +212,44 @@
     html.dark .login-accounts { background: #0f1714; border-top-color: #2a3a32; }
     html.dark .login-account-btn { background: #1a2520; border-color: #2a3a32; color: #cbd5e1; }
     html.dark .login-account-btn:hover { background: #1f2a25; border-color: #10b981; }
+
+    /* ====== COLOR THEME (pemilihan warna tampilan) ====== */
+    :root {
+      --t-main: #065f46; --t-main-h: #047857; --t-deep: #064e3b; --t-deeper: #022c22;
+      --t-bright: #10b981; --t-soft: #34d399; --t-chip: #ecfdf5;
+      --t-accent: #d4af37; --t-accent-deep: #b8941f; --t-ring: rgba(16,185,129,.35);
+    }
+    html[data-ct] .btn-primary { background: var(--t-main) !important; }
+    html[data-ct] .btn-primary:hover { background: var(--t-main-h) !important; }
+    html[data-ct] .pattern-bg { background-color: var(--t-deep) !important; }
+    html[data-ct] .nav-link.active { box-shadow: inset 3px 0 0 var(--t-accent) !important; }
+    html[data-ct] .input:focus { border-color: var(--t-bright); box-shadow: 0 0 0 3px var(--t-ring); }
+    html[data-ct] .bg-emerald-950 { background-color: var(--t-deeper) !important; }
+    html[data-ct] #login-overlay { background: linear-gradient(135deg, var(--t-deeper) 0%, var(--t-deep) 55%, var(--t-main-h) 100%); }
+    html[data-ct] .login-header { background: linear-gradient(135deg, var(--t-deep), var(--t-main-h)); }
+    html[data-ct] .border-l-3 { border-left-color: var(--t-accent) !important; }
+    html[data-ct]:not(.dark) .bg-emerald-900 { background-color: var(--t-deep) !important; }
+    html[data-ct]:not(.dark) .bg-emerald-800 { background-color: var(--t-main) !important; }
+    html[data-ct]:not(.dark) .bg-emerald-700, html[data-ct]:not(.dark) .bg-emerald-600 { background-color: var(--t-main) !important; }
+    html[data-ct]:not(.dark) .bg-emerald-500 { background-color: var(--t-bright) !important; }
+    html[data-ct]:not(.dark) .bg-emerald-100, html[data-ct]:not(.dark) .bg-emerald-50 { background-color: var(--t-chip) !important; }
+    html[data-ct]:not(.dark) .hover\:bg-emerald-700:hover, html[data-ct]:not(.dark) .hover\:bg-emerald-600:hover, html[data-ct]:not(.dark) .hover\:bg-emerald-800:hover { background-color: var(--t-main-h) !important; }
+    html[data-ct]:not(.dark) .text-emerald-900, html[data-ct]:not(.dark) .text-emerald-800, html[data-ct]:not(.dark) .text-emerald-700 { color: var(--t-main) !important; }
+    html[data-ct]:not(.dark) .text-emerald-600 { color: var(--t-main-h) !important; }
+    html[data-ct]:not(.dark) .text-emerald-500, html[data-ct]:not(.dark) .text-emerald-400 { color: var(--t-bright) !important; }
+    html[data-ct]:not(.dark) .border-emerald-300, html[data-ct]:not(.dark) .border-emerald-200 { border-color: var(--t-bright) !important; }
+    html[data-ct]:not(.dark) .hover\:text-emerald-900:hover, html[data-ct]:not(.dark) .hover\:text-emerald-800:hover, html[data-ct]:not(.dark) .hover\:text-emerald-700:hover { color: var(--t-main) !important; }
+    html[data-ct].dark .text-emerald-700, html[data-ct].dark .text-emerald-900 { color: var(--t-soft) !important; }
+    html[data-ct].dark .text-emerald-300, html[data-ct].dark .text-emerald-400 { color: var(--t-soft) !important; }
+    html[data-ct] .bg-gold-500 { background-color: var(--t-accent) !important; }
+    html[data-ct]:not(.dark) .text-gold-600, html[data-ct]:not(.dark) .text-gold-500 { color: var(--t-accent-deep) !important; }
+    .ct-swatch { display:flex; align-items:center; gap:.55rem; padding:.6rem .8rem; border:2px solid #e2e8f0; border-radius:.75rem; cursor:pointer; transition:all .15s; background:#fff; text-align:left; }
+    .ct-swatch:hover { border-color:#94a3b8; }
+    .ct-swatch.active { border-color: var(--t-bright); background: var(--t-chip); box-shadow: 0 0 0 3px var(--t-ring); }
+    html.dark .ct-swatch { background:#1a2520; border-color:#2a3a32; color:#e2e8f0; }
+    html.dark .ct-swatch:hover { border-color:#475569; }
+    html.dark .ct-swatch.active { border-color: var(--t-bright); }
+    .ct-dot { width:18px; height:18px; border-radius:6px; flex-shrink:0; border:1px solid rgba(0,0,0,.12); display:inline-block; }
   </style>
 </head>
 <body class="text-slate-800 antialiased">
@@ -269,6 +320,7 @@
         <h1 class="font-arabic text-2xl text-gold-400 mb-1">بِسْمِ اللَّهِ</h1>
         <h2 class="text-2xl font-bold">Hifzhul Qur'an</h2>
         <p class="text-emerald-100/80 text-sm mt-1">Sistem Setoran Hapalan Al Qur'an</p>
+        <p id="login-inst" class="text-emerald-100/60 text-xs mt-0.5"></p>
       </div>
       <form id="login-form" class="p-6 space-y-4">
         <div>
@@ -304,7 +356,7 @@
           </div>
           <div>
             <h1 class="font-bold text-lg leading-tight">Hifzhul Qur'an</h1>
-            <p class="text-xs text-emerald-100/70">Sistem Setoran Hapalan</p>
+            <p class="text-xs text-emerald-100/70" id="sidebar-inst">Sistem Setoran Hapalan</p>
           </div>
         </div>
       </div>
@@ -314,6 +366,7 @@
         <a class="nav-link" data-view="setoran"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Setoran Hapalan</a>
         <a class="nav-link" data-view="laporan"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg> Laporan</a>
         <a class="nav-link" data-view="capaian" id="nav-capaian"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg> Capaian Siswa</a>
+        <a class="nav-link" data-view="quran" id="nav-quran"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg> Al-Qur'an</a>
         <a class="nav-link" data-view="datamaster" id="nav-datamaster"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg> Data Master</a>
         <a class="nav-link" data-view="gamifikasi" id="nav-gamifikasi"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.783-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg> Gamifikasi</a>
         <a class="nav-link" data-view="kalender" id="nav-kalender"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg> Kalender</a>
@@ -659,6 +712,11 @@
                 <p class="text-xs text-slate-500">Tampilan gelap, nyaman untuk malam hari.</p>
               </button>
             </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+              <h4 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">🎨 Warna Tampilan</h4>
+              <p class="text-xs text-slate-500 mb-3">Pilih warna utama aplikasi (sidebar, tombol & header laporan).</p>
+              <div id="color-theme-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
           </div>
 
           <div class="card p-6 no-student">
@@ -682,6 +740,30 @@
               <button class="btn btn-ghost" id="set-sync-upload"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg> Upload ke Cloud</button>
               <button class="btn btn-ghost" id="set-sync-download"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg> Download dari Cloud</button>
             </div>
+
+            <div id="set-conn-config" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+              <h4 class="font-semibold text-slate-800 dark:text-slate-100 mb-1">🔗 Konfigurasi Koneksi Supabase</h4>
+              <p class="text-xs text-slate-500 mb-3">Gunakan project Supabase Anda sendiri. Ambil <strong>Project URL</strong> &amp; <strong>Anon Key</strong> dari Supabase Dashboard → Project Settings → API. Koneksi disimpan di browser per device (tidak ikut tersinkron untuk keamanan).</p>
+              <div class="space-y-3">
+                <div>
+                  <label class="label">Project URL</label>
+                  <input type="text" id="set-conn-url" class="input font-mono text-xs" placeholder="https://xxxxx.supabase.co" spellcheck="false" autocomplete="off" />
+                </div>
+                <div>
+                  <label class="label">Anon Key (public)</label>
+                  <div class="relative">
+                    <input type="password" id="set-conn-key" class="input font-mono text-xs pr-10" placeholder="eyJhbGciOiJIUzI1NiIs..." spellcheck="false" autocomplete="off" />
+                    <button type="button" id="set-conn-eye" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600" title="Tampilkan / sembunyikan">👁️</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button class="btn btn-primary" id="set-conn-save">💾 Simpan Koneksi</button>
+                  <button class="btn btn-ghost" id="set-conn-reset">↺ Pakai Koneksi Bawaan</button>
+                </div>
+                <p class="text-xs text-slate-400">Setelah simpan, koneksi diuji otomatis. Jika Auto-Sync aktif, realtime langsung tersambung ke project baru (data masih kosong → klik <em>Upload ke Cloud</em> untuk mengirim data).</p>
+              </div>
+            </div>
+
             <details class="mt-4 text-xs text-slate-500">
               <summary class="cursor-pointer font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">📖 Cara pakai di device lain</summary>
               <div class="mt-2 p-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg space-y-1">
@@ -693,7 +775,7 @@
                 <p class="pt-2 text-slate-400 italic">Catatan: setiap perubahan data di device A akan otomatis muncul di device B dalam ~1 detik (jika Real-time aktif).</p>
               </div>
             </details>
-            <p class="text-xs text-slate-400 mt-3">URL: <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">lvgpvcckwjllfmwglplb.supabase.co</code> · Untuk migrasi dari schema lama, jalankan ulang <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">supabase-schema.sql</code>.</p>
+            <p class="text-xs text-slate-400 mt-3">Koneksi aktif: <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded" id="conn-hint-url">—</code> · Untuk schema terbaru (identitas lengkap, data master & hak akses ikut tersinkron), jalankan <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">supabase-migration-v4.sql</code> di SQL Editor Supabase.</p>
           </div>
 
           <div class="card p-6 no-student">
@@ -760,16 +842,44 @@
           </div>
 
           <div class="card p-6">
-            <h3 class="font-bold text-lg mb-1">Identitas Pengelola</h3>
-            <p class="text-sm text-slate-500 mb-4">Nama ustadz/ustadzah dan institusi yang tampil di header & laporan.</p>
+            <h3 class="font-bold text-lg mb-1">🏛️ Identitas Lembaga (Lengkap)</h3>
+            <p class="text-sm text-slate-500 mb-4">Identitas lengkap lembaga yang tampil di header laporan, halaman login & signature laporan.</p>
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="label">Nama Pengelola</label>
+                <label class="label">Nama Pengelola / Ustadz *</label>
                 <input type="text" id="set-nama" class="input" placeholder="Ustadz Ahmad" />
               </div>
               <div>
-                <label class="label">Institusi / Halaqah</label>
+                <label class="label">Institusi / Halaqah *</label>
                 <input type="text" id="set-institusi" class="input" placeholder="Ma'had Al-Qur'an" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="label">Alamat Lengkap</label>
+                <input type="text" id="set-alamat" class="input" placeholder="Jl. Pendidikan No. 25, Kel. Mawar, Kec. Cendekia" />
+              </div>
+              <div>
+                <label class="label">Kota / Kabupaten</label>
+                <input type="text" id="set-kota" class="input" placeholder="Kota Bandung" />
+              </div>
+              <div>
+                <label class="label">Telepon / WA</label>
+                <input type="text" id="set-telepon" class="input" placeholder="0812-3456-7890" />
+              </div>
+              <div>
+                <label class="label">Email</label>
+                <input type="email" id="set-email" class="input" placeholder="info@lembaga.sch.id" />
+              </div>
+              <div>
+                <label class="label">Website</label>
+                <input type="text" id="set-website" class="input" placeholder="www.lembaga.sch.id" />
+              </div>
+              <div>
+                <label class="label">Tahun Pelajaran</label>
+                <input type="text" id="set-tahun" class="input" placeholder="2025/2026" maxlength="12" />
+              </div>
+              <div>
+                <label class="label">Nama Kepala Lembaga / Pengasuh</label>
+                <input type="text" id="set-kepala" class="input" placeholder="KH. Muhammad Nur" />
               </div>
               <div class="sm:col-span-2" id="set-institusi-id-wrap">
                 <label class="label">ID Institusi (untuk multi-lembaga)</label>
@@ -777,7 +887,30 @@
                 <p class="text-xs text-slate-400 mt-1">Gunakan ID unik per lembaga (misal: <code>ma'had-al-furqon</code>). Data antar institusi akan terpisah di cloud.</p>
               </div>
             </div>
-            <button class="btn btn-primary mt-4" id="set-save">Simpan</button>
+            <button class="btn btn-primary mt-4" id="set-save">💾 Simpan Identitas</button>
+          </div>
+
+          <div class="card p-6" id="perm-card">
+            <h3 class="font-bold text-lg mb-1">🔐 Hak Akses Pengguna</h3>
+            <p class="text-sm text-slate-500 mb-4">Atur menu/fitur yang boleh diakses setiap peran. Admin selalu memiliki akses penuh. Perubahan berlaku setelah pengguna menyegarkan halaman.</p>
+            <div class="overflow-x-auto scrollbar-thin">
+              <table class="w-full text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                  <tr>
+                    <th class="text-left px-3 py-2.5 font-semibold">Menu / Fitur</th>
+                    <th class="text-center px-2 py-2.5 font-semibold w-16">Admin</th>
+                    <th class="text-center px-2 py-2.5 font-semibold w-16">Pengajar</th>
+                    <th class="text-center px-2 py-2.5 font-semibold w-16">Siswa</th>
+                    <th class="text-center px-2 py-2.5 font-semibold w-16">Ortu</th>
+                  </tr>
+                </thead>
+                <tbody id="perm-table-body" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+              </table>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-primary" id="perm-save">💾 Simpan Hak Akses</button>
+              <button class="btn btn-ghost" id="perm-reset">↺ Kembalikan Default</button>
+            </div>
           </div>
 
           <div class="card p-6 no-student">
@@ -819,7 +952,7 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
             <div class="text-sm text-slate-600 space-y-2 leading-relaxed">
               <p><strong class="text-slate-800">Hifzhul Qur'an</strong> adalah aplikasi pencatatan setoran hapalan Al Qur'an yang dirancang untuk memudahkan ustadz/ustadzah, pembina halaqah, dan pesantren dalam memantau progress hapalan para santri/hafizh.</p>
               <p>Seluruh data disimpan secara lokal di browser (localStorage), sehingga aplikasi tetap berfungsi tanpa koneksi internet dan tidak memerlukan server.</p>
-              <p class="pt-2 border-t border-slate-100 mt-3 text-xs text-slate-400">Versi 2.0 · Multi-Role (Admin, Pengajar, Siswa, Orang Tua) · Dibuat dengan niat untuk Allah SWT. Semoga menjadi amal jariyah.</p>
+              <p class="pt-2 border-t border-slate-100 mt-3 text-xs text-slate-400">Versi 2.1 · Multi-Role (Admin, Pengajar, Siswa, Orang Tua) · Data Master & Hak Akses Fleksibel · Dibuat dengan niat untuk Allah SWT. Semoga menjadi amal jariyah.</p>
             </div>
           </div>
         </section>
@@ -845,20 +978,115 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
           <div id="capaian-content" class="space-y-5"></div>
         </section>
 
-        <!-- DATA MASTER VIEW (admin & pengajar only) -->
+        <!-- AL-QUR'AN VIEW -->
+        <section data-view-content="quran" class="space-y-5 hidden">
+          <!-- Surah List -->
+          <div id="quran-list-view" class="space-y-5">
+            <div class="card p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-100">📖 Al-Qur'an Digital</h3>
+                <span class="text-xs text-slate-400">Arabic · Terjemahan · Perkata · Tajwid Berwarna</span>
+              </div>
+              <div class="relative">
+                <svg class="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="quran-search" placeholder="Cari surah (nama atau nomor)..." class="input pl-10" />
+              </div>
+            </div>
+            <div id="quran-last-read" class="hidden card p-4 flex items-center gap-3 cursor-pointer hover:border-emerald-400 dark:hover:border-emerald-600 transition" onclick="resumeLastRead()">
+              <div class="w-9 h-9 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold flex-shrink-0">↺</div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs text-slate-400">Terakhir dibaca</p>
+                <p class="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate" id="quran-last-read-label">—</p>
+              </div>
+              <span class="text-emerald-600 dark:text-emerald-400 text-sm font-medium">Lanjutkan ▶</span>
+            </div>
+            <div id="quran-surah-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+          <!-- Ayat Detail -->
+          <div id="quran-detail-view" class="hidden space-y-4">
+            <div class="card p-0 overflow-hidden">
+              <div class="pattern-bg text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-gold-500 flex items-center justify-center font-bold text-lg text-emerald-950" id="quran-detail-number">—</div>
+                  <div>
+                    <h3 class="font-bold text-lg" id="quran-detail-name">—</h3>
+                    <p class="text-xs text-emerald-100/80" id="quran-detail-meta">—</p>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn btn-ghost text-white border-white/30 hover:bg-white/10 text-sm" onclick="playSurahFromStart()" title="Putar audio surah dari awal">🔊 Murottal</button>
+                  <button class="btn btn-ghost text-white border-white/30 hover:bg-white/10 text-sm" id="quran-toggle-words" onclick="toggleWordByWord()">🔤 Perkata</button>
+                  <button class="btn btn-primary bg-gold-500 hover:bg-gold-600 text-emerald-950 text-sm" onclick="setorFromQuran()">📝 Setor</button>
+                </div>
+              </div>
+              <div class="p-4 flex items-center justify-between border-b border-slate-200 dark:border-slate-700">
+                <button class="btn btn-ghost text-sm" id="quran-prev-btn" onclick="navigateSurah(-1)">◀ Sebelumnya</button>
+                <button class="btn btn-ghost text-sm" onclick="showQuranList()">☰ Daftar Surah</button>
+                <button class="btn btn-ghost text-sm" id="quran-next-btn" onclick="navigateSurah(1)">Selanjutnya ▶</button>
+              </div>
+            </div>
+            <div class="card p-5 flex items-center gap-x-4 gap-y-2 flex-wrap text-sm">
+              <span class="text-slate-500">Tampilkan:</span>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="show-arabic" checked class="accent-emerald-600" onchange="renderQuranAyat()"> Arab</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="show-translation" checked class="accent-emerald-600" onchange="renderQuranAyat()"> Terjemahan</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="show-transliteration" class="accent-emerald-600" onchange="renderQuranAyat()"> Transliterasi</label>
+              <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" id="show-word-by-word" class="accent-emerald-600" onchange="renderQuranAyat()"> Perkata</label>
+              <span class="w-px h-5 bg-slate-200 dark:bg-slate-700 hidden sm:block"></span>
+              <label class="flex items-center gap-1 cursor-pointer font-medium text-emerald-700 dark:text-emerald-300"><input type="checkbox" id="show-tajwid" checked class="accent-emerald-600" onchange="renderQuranAyat()"> Tajwid</label>
+              <button class="text-xs underline text-slate-500 hover:text-emerald-600 dark:text-slate-400 dark:hover:text-emerald-400" onclick="toggleTajwidLegend()">🎨 Keterangan warna tajwid</button>
+              <span class="ml-auto flex items-center gap-1">
+                <span class="text-slate-400 text-xs">Ukuran:</span>
+                <button class="btn btn-ghost px-2 py-0.5 text-xs border border-slate-200 dark:border-slate-700" onclick="quranFontChange(-2)" title="Perkecil font Arab">A−</button>
+                <button class="btn btn-ghost px-2 py-0.5 text-xs border border-slate-200 dark:border-slate-700" onclick="quranFontChange(2)" title="Perbesar font Arab">A+</button>
+              </span>
+            </div>
+            <div id="quran-tajwid-legend" class="hidden card p-4">
+              <p class="font-semibold text-sm mb-2 text-slate-700 dark:text-slate-200">Keterangan Hukum Bacaan (Tajwid)</p>
+              <div id="quran-tajwid-legend-body" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div class="card p-5">
+              <div id="quran-ayat-container" class="space-y-4">
+                <p class="text-center text-slate-400 py-8">Memuat ayat...</p>
+              </div>
+              <div class="flex justify-center mt-4">
+                <div id="quran-loading" class="hidden w-8 h-8 rounded-full border-4 border-emerald-600 border-t-transparent animate-spin"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MINI PLAYER MUROTTAL (di luar section agar tetap tampil di semua menu) -->
+        <div id="quran-player" class="hidden fixed bottom-0 left-0 right-0 z-40 no-print bg-emerald-950 text-white shadow-2xl border-t border-emerald-800">
+          <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center gap-2 sm:gap-3 flex-wrap">
+            <button onclick="quranPlayerPrev()" title="Ayat sebelumnya" class="btn btn-ghost text-white border-white/30 hover:bg-white/10 px-2 py-1">⏮</button>
+            <button id="qp-play" onclick="quranPlayerToggle()" title="Putar / Jeda" class="w-10 h-10 rounded-full bg-gold-500 hover:bg-gold-600 text-emerald-950 flex items-center justify-center font-bold text-lg flex-shrink-0">▶</button>
+            <button onclick="quranPlayerNext()" title="Ayat berikutnya" class="btn btn-ghost text-white border-white/30 hover:bg-white/10 px-2 py-1">⏭</button>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs text-emerald-200/80 truncate" id="qp-surah">—</p>
+              <p class="font-semibold text-sm truncate" id="qp-ayah">—</p>
+            </div>
+            <select id="qp-qari" onchange="quranPlayerChangeQari()" title="Pilih qari" class="bg-emerald-900 border border-emerald-700 rounded-lg text-xs px-2 py-1.5 text-white"></select>
+            <button onclick="quranPlayerStop()" title="Tutup pemutar" class="btn btn-ghost text-white border-white/30 hover:bg-white/10 px-2 py-1">✕</button>
+          </div>
+        </div>
         <section data-view-content="datamaster" class="space-y-5 hidden">
           <div class="card overflow-hidden">
             <div class="pattern-bg text-white p-5">
-              <h3 class="font-bold text-lg">Data Master Tingkatan & Kelas</h3>
-              <p class="text-emerald-100/80 text-sm mt-1">Referensi tingkatan pendidikan yang digunakan di seluruh aplikasi.</p>
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                  <h3 class="font-bold text-lg">Data Master Tingkatan & Kelas</h3>
+                  <p class="text-emerald-100/80 text-sm mt-1">Kelola daftar tingkatan & kelas: tambah, edit, hapus — tersimpan otomatis.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 flex-shrink-0">
+                  <button class="btn btn-primary bg-gold-500 hover:bg-gold-600 text-emerald-950" onclick="dmOpenLevelModal(null)">➕ Tambah Tingkatan</button>
+                  <button class="btn btn-ghost text-white border-white/30 hover:bg-white/10" onclick="dmResetDefaults()" title="Kembalikan daftar tingkatan bawaan">↺ Default</button>
+                </div>
+              </div>
             </div>
             <div class="p-5">
               <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-3 mb-4 text-sm text-blue-800 dark:text-blue-200">
-                <p class="font-semibold mb-1">ℹ️ Informasi</p>
-                <p class="text-xs">Tingkatan ini bersifat <strong>baku</strong> dan mengikuti struktur lembaga:
-                  <strong>SD (kelas 1-6)</strong>, <strong>SMP Tholib & Tholibah (kelas 7-8)</strong>,
-                  <strong>SMA Tholib & Tholibah (kelas 10-12)</strong>, <strong>Mahasantri</strong>, dan <strong>Umum</strong>.
-                  Daftar ini otomatis tersedia di form tambah/edit hafizh.</p>
+                <p class="font-semibold mb-1">ℹ️ Petunjuk</p>
+                <p class="text-xs">Daftar tingkatan & kelas <strong>bisa Anda sesuaikan sendiri</strong> — misalnya SMP Putra/Putri baru punya kelas 7 & 8 (kelas 9 belum ada): hapus kelas 9 lewat tombol ✕ pada chip kelas, atau tambah kelas baru dengan kolom <em>+ kelas</em>. Perubahan otomatis tersimpan dan langsung berlaku di form Tambah/Edit Hafizh serta semua filter.</p>
               </div>
 
               <div id="datamaster-list" class="grid gap-3"></div>
@@ -1336,9 +1564,9 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   }
 
   /* ==========================================================
-     LEVELS & KELAS (TINGKATAN PENDIDIKAN)
+     LEVELS & KELAS (TINGKATAN PENDIDIKAN) — bisa dikelola via Data Master
      ========================================================== */
-  const LEVELS = [
+  const DEFAULT_LEVELS = [
     { id: 'sd', nama: 'SD', deskripsi: 'Sekolah Dasar', kelas: ['1','2','3','4','5','6'] },
     { id: 'smp_t', nama: 'SMP Tholib', deskripsi: 'SMP Tholib (Putra)', kelas: ['7','8'] },
     { id: 'smp_th', nama: 'SMP Tholibah', deskripsi: 'SMP Tholibah (Putri)', kelas: ['7','8'] },
@@ -1347,8 +1575,45 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     { id: 'mahasantri', nama: 'Mahasantri', deskripsi: 'Mahasantri / Mahasiswa Santri', kelas: [] },
     { id: 'umum', nama: 'Umum', deskripsi: 'Umum / Tanpa Tingkatan', kelas: [] },
   ];
+  let LEVELS = JSON.parse(JSON.stringify(DEFAULT_LEVELS));
   function getLevel(id) { return LEVELS.find(l => l.id === id) || null; }
   function getKelasForLevel(levelId) { return getLevel(levelId)?.kelas || []; }
+  // Muat tingkatan dari settings (kalau pernah diedit), fallback ke default
+  function loadLevels() {
+    if (Array.isArray(settings.levels) && settings.levels.length > 0) {
+      LEVELS = settings.levels.map(l => ({
+        id: String(l.id || uid()),
+        nama: String(l.nama || 'Tanpa Nama'),
+        deskripsi: String(l.deskripsi || ''),
+        kelas: Array.isArray(l.kelas) ? l.kelas.map(k => String(k)).filter(Boolean) : [],
+      }));
+    } else {
+      LEVELS = JSON.parse(JSON.stringify(DEFAULT_LEVELS));
+    }
+  }
+  // Simpan tingkatan ke settings + sinkron ke cloud + muat ulang dropdown
+  function saveLevels(opts = {}) {
+    settings.levels = JSON.parse(JSON.stringify(LEVELS));
+    saveSettings();
+    populateLevelSelects();
+    if (!opts.skipRender) renderDataMaster();
+    if (!opts.skipView) refreshActiveView();
+  }
+  // Isi dropdown tingkatan yang di-hardcode di HTML (filter hafiz, setoran, laporan)
+  function populateLevelSelects() {
+    const opts = '<option value="">Semua Tingkatan</option>' +
+      LEVELS.map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.nama)}</option>`).join('');
+    ['filter-hafiz-level', 'filter-setoran-level', 'lap-level'].forEach(id => {
+      const sel = document.getElementById(id);
+      if (sel) {
+        const cur = sel.value;
+        sel.innerHTML = opts;
+        sel.value = [...sel.options].some(o => o.value === cur) ? cur : '';
+      }
+    });
+    updateKelasFilterOptions('filter-hafiz');
+    updateKelasFilterOptions('filter-setoran');
+  }
 
   /* ==========================================================
      STATE & PERSISTENCE
@@ -1357,7 +1622,9 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   const SETTINGS_KEY = 'hifzh_quran_settings_v1';
 
   const defaultState = { hafiz: [], setoran: [], users: [], auditLog: [], chatMessages: [] };
-  const defaultSettings = { namaPengelola: 'Ustadz', institusi: 'Halaqah Al-Qur\'an', theme: 'light', currentUserId: null, logo: null, supabaseSync: false, institusiId: 'default', lang: 'id' };
+  const defaultSettings = { namaPengelola: 'Ustadz', institusi: 'Halaqah Al-Qur\'an', theme: 'light', currentUserId: null, logo: null, supabaseSync: false, institusiId: 'default', lang: 'id',
+    alamat: '', kota: '', telepon: '', email: '', website: '', tahunPelajaran: '', kepala: '',
+    colorTheme: 'zamrud', levels: null, permissions: null };
 
   /* ==========================================================
      SUPABASE CONFIGURATION
@@ -1368,15 +1635,74 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   let syncInFlight = false;
   let syncTimeout = null;
   let realtimeChannel = null;
-  try {
-    if (typeof supabase !== 'undefined' && supabase.createClient) {
-      supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  // Buat / buat-ulang client dari koneksi yang tersimpan di settings
+  // (diatur via Pengaturan → Sinkronisasi Cloud → Konfigurasi Koneksi)
+  function initSupabaseClient() {
+    try {
+      if (typeof supabase === 'undefined' || !supabase.createClient) { supabaseClient = null; return false; }
+      unsubscribeRealtime(); // lepaskan channel realtime lama (jika ada)
+      supabaseClient = supabase.createClient(settings.supabaseUrl || SUPABASE_URL, settings.supabaseAnonKey || SUPABASE_ANON_KEY, {
         realtime: { params: { eventsPerSecond: 5 } },
       });
       window.supabaseClient = supabaseClient; // expose for inline onclick handlers
+      return true;
+    } catch (e) {
+      console.warn('Supabase init failed:', e);
+      supabaseClient = null;
+      return false;
     }
-  } catch (e) {
-    console.warn('Supabase init failed:', e);
+  }
+  // Tampilkan host koneksi aktif di hint kartu cloud
+  function updateConnHint() {
+    const hint = document.getElementById('conn-hint-url');
+    if (!hint) return;
+    try { hint.textContent = new URL(settings.supabaseUrl || SUPABASE_URL).host; }
+    catch { hint.textContent = (settings.supabaseUrl || SUPABASE_URL); }
+  }
+  // Simpan koneksi dari form Pengaturan + inisialisasi ulang + test
+  async function saveConnectionFromForm() {
+    const u = getCurrentUser();
+    if (!u || u.role !== 'admin') { toast('Hanya admin yang dapat mengubah koneksi','error'); return false; }
+    const url = (document.getElementById('set-conn-url')?.value || '').trim().replace(/\/+$/, '');
+    const key = (document.getElementById('set-conn-key')?.value || '').trim();
+    if (!/^https:\/\/[\w.-]+/.test(url)) { toast('URL tidak valid — contoh: https://xxxxx.supabase.co','error'); return false; }
+    if (key.length < 30) { toast('Anon Key tidak valid (terlalu pendek)','error'); return false; }
+    if (url === settings.supabaseUrl && key === settings.supabaseAnonKey) { toast('Koneksi sudah seperti ini','info'); return false; }
+    settings.supabaseUrl = url;
+    settings.supabaseAnonKey = key;
+    saveSettings();
+    const libOk = initSupabaseClient();
+    updateConnHint();
+    updateSyncStatusUI();
+    logAudit('update', 'settings', 'supabase-connection', 'Koneksi Supabase', null, { url });
+    if (!libOk) { toast('Koneksi disimpan, tapi library Supabase tidak termuat (mode offline)','info'); return false; }
+    toast('Koneksi disimpan — menguji...');
+    const r = await testSupabaseConnection();
+    if (r.ok) {
+      toast('✓ Koneksi Supabase berhasil!');
+      if (settings.supabaseSync) { subscribeRealtime(); updateSyncStatusUI(); }
+      return true;
+    }
+    toast('Tersimpan, tapi test gagal: ' + r.error, 'error');
+    return false;
+  }
+  async function resetConnectionToDefault() {
+    const u = getCurrentUser();
+    if (!u || u.role !== 'admin') { toast('Hanya admin yang dapat mengubah koneksi','error'); return; }
+    if (!confirm('Kembali memakai koneksi bawaan aplikasi?')) return;
+    settings.supabaseUrl = SUPABASE_URL;
+    settings.supabaseAnonKey = SUPABASE_ANON_KEY;
+    saveSettings();
+    initSupabaseClient();
+    const connUrlEl = document.getElementById('set-conn-url');
+    const connKeyEl = document.getElementById('set-conn-key');
+    if (connUrlEl) connUrlEl.value = settings.supabaseUrl;
+    if (connKeyEl) connKeyEl.value = settings.supabaseAnonKey;
+    updateConnHint();
+    updateSyncStatusUI();
+    const r = await testSupabaseConnection();
+    toast(r.ok ? '✓ Koneksi bawaan aktif kembali' : 'Koneksi bawaan dipasang, test gagal: ' + r.error, r.ok ? 'success' : 'error');
+    if (r.ok && settings.supabaseSync) subscribeRealtime();
   }
 
   async function syncToSupabase() {
@@ -1463,6 +1789,13 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
       }
       // Upsert settings
       const settingsId = 'singleton_' + instId;
+      const settingsExtra = {
+        alamat: settings.alamat || '', kota: settings.kota || '', telepon: settings.telepon || '',
+        email: settings.email || '', website: settings.website || '',
+        tahunPelajaran: settings.tahunPelajaran || '', kepala: settings.kepala || '',
+        colorTheme: settings.colorTheme || 'zamrud', lang: settings.lang || 'id',
+        levels: settings.levels || null, permissions: settings.permissions || null,
+      };
       const { error: e4 } = await supabaseClient.from('app_settings').upsert({
         id: settingsId,
         institusi_id: instId,
@@ -1472,6 +1805,7 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
         current_user_id: settings.currentUserId,
         logo: settings.logo,
         supabase_sync: settings.supabaseSync,
+        data_extra: settingsExtra,
         last_sync_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }, { onConflict: 'id' });
@@ -1489,6 +1823,12 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
             updated_at: new Date().toISOString(),
           }, { onConflict: 'id' });
           if (e4b) throw new Error('settings: ' + e4b.message);
+        } else if (e4.message && e4.message.includes('data_extra')) {
+          // Schema lama tanpa kolom data_extra — jalankan supabase-migration-v4.sql
+          const { data_extra, ...rest } = { id: settingsId, institusi_id: instId, nama_pengelola: settings.namaPengelola, institusi: settings.institusi, theme: settings.theme, current_user_id: settings.currentUserId, logo: settings.logo, supabase_sync: settings.supabaseSync, last_sync_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+          const { error: e4c } = await supabaseClient.from('app_settings').upsert(rest, { onConflict: 'id' });
+          if (e4c) throw new Error('settings: ' + e4c.message);
+          console.warn('Kolom data_extra belum ada di Supabase — jalankan supabase-migration-v4.sql agar identitas & data master ikut tersinkron.');
         } else {
           throw new Error('settings: ' + e4.message);
         }
@@ -1572,6 +1912,18 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
         settings.theme = settingsRow.theme || settings.theme;
         settings.logo = settingsRow.logo ?? settings.logo;
         settings.lastSyncAt = settingsRow.last_sync_at;
+        // data_extra (migration v4): identitas lengkap, tema warna, data master, hak akses
+        const ex = settingsRow.data_extra;
+        if (ex && typeof ex === 'object' && !Array.isArray(ex)) {
+          ['alamat','kota','telepon','email','website','tahunPelajaran','kepala','colorTheme','lang'].forEach(k => {
+            if (ex[k] !== undefined && ex[k] !== null) settings[k] = ex[k];
+          });
+          if (Array.isArray(ex.levels) && ex.levels.length > 0) settings.levels = ex.levels;
+          if (ex.permissions && typeof ex.permissions === 'object') settings.permissions = ex.permissions;
+          loadLevels();
+          applyColorTheme(settings.colorTheme || 'zamrud', true);
+          applyLanguage(settings.lang || 'id');
+        }
         // Jangan override currentUserId otomatis — biar user tetap login
       }
       saveState();
@@ -1802,6 +2154,10 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
 
   let state = loadState();
   let settings = loadSettings();
+  // Koneksi Supabase: fallback ke bawaan aplikasi jika belum pernah diatur
+  if (!settings.supabaseUrl) settings.supabaseUrl = SUPABASE_URL;
+  if (!settings.supabaseAnonKey) settings.supabaseAnonKey = SUPABASE_ANON_KEY;
+  initSupabaseClient();
 
   /* ==========================================================
      UTILITIES
@@ -1815,6 +2171,24 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   const todayISO = () => new Date().toISOString().slice(0,10);
   const getSurah = (no) => SURAHS.find(s => s.no === Number(no)) || null;
   const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Baris identitas lembaga untuk header laporan (alamat, kota, kontak)
+  function laporanIdentityHtml() {
+    const bits = [];
+    const addr = [settings.alamat, settings.kota].filter(Boolean).join(', ');
+    if (addr) bits.push(addr);
+    const contacts = [settings.telepon, settings.email, settings.website].filter(Boolean).join(' · ');
+    if (contacts) bits.push(contacts);
+    return bits.map(x => `<p class="text-emerald-100/60 text-xs mt-0.5">${escapeHtml(x)}</p>`).join('');
+  }
+  function laporanTahunHtml() {
+    return (settings.tahunPelajaran || '').trim() ? `<p class="mt-1">TP: ${escapeHtml(settings.tahunPelajaran)}</p>` : '';
+  }
+  // Penandatangan laporan: Kepala Lembaga jika diisi, fallback ke Pengelola
+  function laporanSignatory() {
+    if ((settings.kepala || '').trim()) return { nama: settings.kepala.trim(), jabatan: 'Kepala ' + (settings.institusi || 'Lembaga') };
+    return { nama: settings.namaPengelola || '', jabatan: settings.institusi || '' };
+  }
 
   function toast(msg, type='success') {
     const colors = { success: 'bg-emerald-600', error: 'bg-red-600', info: 'bg-slate-700' };
@@ -1903,6 +2277,12 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     // Hide main app
     document.querySelector('.flex.min-h-screen').style.display = 'none';
     document.getElementById('loading-overlay').style.display = 'none';
+    // Reset form login (kosongkan sisa isi sebelumnya)
+    const lu = document.getElementById('login-username');
+    const lp = document.getElementById('login-password');
+    if (lu) lu.value = '';
+    if (lp) lp.value = '';
+    document.getElementById('login-error')?.classList.add('hidden');
     // Show setup link if no users exist yet
     const noUsers = !state.users || state.users.length === 0;
     const setupLink = document.getElementById('login-setup-link');
@@ -2050,24 +2430,12 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   function applyRoleVisibility() {
     const u = getCurrentUser();
     if (!u) { showLogin(); return; }
-    // Hide/show nav links based on role
+    // Hide/show nav links based on role + matriks hak akses (Pengaturan → Hak Akses Pengguna)
     const navLinks = document.querySelectorAll('[data-view]');
     navLinks.forEach(link => {
       const view = link.dataset.view;
-      let show = true;
-      if (view === 'pengguna') show = u.role === 'admin';
-      else if (view === 'audit') show = u.role === 'admin';
-      else if (view === 'datamaster') show = ['admin','pengajar'].includes(u.role);
-      else if (view === 'gamifikasi') show = true; // semua role bisa lihat
-      else if (view === 'kalender') show = true; // semua role bisa lihat
-      else if (view === 'hafiz') show = ['admin','pengajar'].includes(u.role);
-      else if (view === 'chat') show = ['admin','pengajar','ortu'].includes(u.role);
-      else if (view === 'setoran') show = ['admin','pengajar','siswa','ortu'].includes(u.role);
-      else if (view === 'laporan') show = true;
-      else if (view === 'capaian') show = true; // semua role bisa lihat
-      else if (view === 'pengaturan') show = true;
-      else if (view === 'dashboard') show = true;
-      link.style.display = show ? '' : 'none';
+      const acc = getViewAccess(view);
+      link.style.display = acc[u.role] ? '' : 'none';
     });
     // Show/hide quick-add button (only for admin & pengajar)
     document.getElementById('quick-add-btn').classList.toggle('hidden', !['admin','pengajar'].includes(u.role));
@@ -2127,15 +2495,12 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   function setView(name) {
     const u = getCurrentUser();
     if (!u) { showLogin(); return; }
-    // RBAC: block access if not allowed
-    if (name === 'pengguna' && u.role !== 'admin') { toast('Akses ditolak. Halaman ini khusus admin.','error'); name = 'dashboard'; }
-    if (name === 'audit' && u.role !== 'admin') { name = 'dashboard'; }
-    if (name === 'datamaster' && !['admin','pengajar'].includes(u.role)) { name = 'dashboard'; }
-    if (name === 'hafiz' && !['admin','pengajar'].includes(u.role)) { name = 'dashboard'; }
-    if (name === 'chat' && !['admin','pengajar','ortu'].includes(u.role)) { name = 'dashboard'; }
-    if (name === 'gamifikasi' && !['admin','pengajar','siswa','ortu'].includes(u.role)) { name = 'dashboard'; }
-    if (name === 'capaian' && !['admin','pengajar','siswa','ortu'].includes(u.role)) { name = 'dashboard'; }
-    if (name === 'kalender' && !['admin','pengajar','siswa','ortu'].includes(u.role)) { name = 'dashboard'; }
+    // RBAC: block access based on matriks hak akses (Pengaturan → Hak Akses Pengguna)
+    if (!getViewAccess(name)[u.role]) {
+      if (name === 'pengguna' || name === 'audit') toast('Akses ditolak. Halaman ini khusus admin.','error');
+      else toast('Akses ditolak. Menu ini tidak diizinkan untuk peran Anda.','error');
+      name = 'dashboard';
+    }
     document.querySelectorAll('[data-view]').forEach(el => {
       el.classList.toggle('active', el.dataset.view === name);
     });
@@ -2148,7 +2513,8 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
       setoran: ['Setoran Hapalan', 'Catat dan pantau setoran'],
       laporan: ['Laporan', 'Cetak laporan per hafizh'],
       capaian: ['Capaian Siswa', 'Rincian detail progres per surah & halaman'],
-      datamaster: ['Data Master', 'Referensi tingkatan & kelas'],
+      quran: ['Al-Qur\u2019an Digital', 'Baca Al-Qur\u2019an: terjemahan, perkata & tajwid berwarna'],
+      datamaster: ['Data Master', 'Kelola tingkatan & kelas: tambah, edit, hapus'],
       gamifikasi: ['Gamifikasi', 'Pencapaian, badge & leaderboard'],
       kalender: ['Kalender', 'Jadwal setoran bulanan'],
       audit: ['Audit Log', 'Riwayat aktivitas (admin only)'],
@@ -2163,6 +2529,7 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     if (name === 'setoran') renderSetoran();
     if (name === 'laporan') renderLaporan();
     if (name === 'capaian') renderCapaian();
+    if (name === 'quran') { renderQuranList(); showQuranList(); }
     if (name === 'datamaster') renderDataMaster();
     if (name === 'gamifikasi') renderGamifikasi();
     if (name === 'kalender') renderKalender();
@@ -2926,7 +3293,7 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     }
 
     // Recent setoran
-    const recent = [...visibleSetoran].sort((a,b)=> b.createdAt.localeCompare(a.createdAt)).slice(0,5);
+    const recent = [...visibleSetoran].sort((a,b)=> (b.createdAt||'').localeCompare(a.createdAt||'')).slice(0,5);
     const recentEl = document.getElementById('recent-setoran');
     if (recent.length === 0) {
       recentEl.innerHTML = '<p class="text-slate-400 text-sm py-4 text-center">Belum ada setoran.</p>';
@@ -3020,11 +3387,13 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
                 <p class="font-arabic text-xl text-gold-400 mb-1">تَقْرِيرُ الْحِفْظِ</p>
                 <h2 class="text-xl font-bold">Laporan Setoran Hapalan</h2>
                 <p class="text-emerald-100/80 text-sm mt-1">${escapeHtml(settings.institusi)}</p>
+                ${laporanIdentityHtml()}
               </div>
             </div>
             <div class="text-right text-sm">
               <p>Dicetak: ${new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' })}</p>
               <p>Pengelola: ${escapeHtml(settings.namaPengelola)}</p>
+              ${laporanTahunHtml()}
             </div>
           </div>
         </div>
@@ -3127,8 +3496,8 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
             </div>
             <div class="text-center">
               <p class="text-slate-500 text-xs mb-8">Mengetahui,</p>
-              <p class="font-semibold text-slate-800">${escapeHtml(settings.namaPengelola)}</p>
-              <p class="text-xs text-slate-400">${escapeHtml(settings.institusi)}</p>
+              <p class="font-semibold text-slate-800">${escapeHtml(laporanSignatory().nama)}</p>
+              <p class="text-xs text-slate-400">${escapeHtml(laporanSignatory().jabatan)}</p>
             </div>
           </div>
         </div>
@@ -3196,11 +3565,13 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
                 <p class="font-arabic text-xl text-gold-400 mb-1">تَقْرِيرُ إِجْمَالِي</p>
                 <h2 class="text-xl font-bold">Laporan Rekap Setoran Hapalan</h2>
                 <p class="text-emerald-100/80 text-sm mt-1">${escapeHtml(settings.institusi)}</p>
+                ${laporanIdentityHtml()}
               </div>
             </div>
             <div class="text-right text-sm">
               <p>Dicetak: ${new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' })}</p>
               <p>Pengelola: ${escapeHtml(settings.namaPengelola)}</p>
+              ${laporanTahunHtml()}
             </div>
           </div>
         </div>
@@ -3295,8 +3666,8 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
             </div>
             <div class="text-center">
               <p class="text-slate-500 text-xs mb-8">Mengetahui,</p>
-              <p class="font-semibold text-slate-800">${escapeHtml(settings.namaPengelola)}</p>
-              <p class="text-xs text-slate-400">${escapeHtml(settings.institusi)}</p>
+              <p class="font-semibold text-slate-800">${escapeHtml(laporanSignatory().nama)}</p>
+              <p class="text-xs text-slate-400">${escapeHtml(laporanSignatory().jabatan)}</p>
             </div>
           </div>
         </div>
@@ -3403,11 +3774,13 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
                 <p class="font-arabic text-xl text-gold-400 mb-1">تَقْرِيرُ بِحَسَبِ الْمَرَاتِبِ</p>
                 <h2 class="text-xl font-bold">Laporan Rekap per Tingkatan</h2>
                 <p class="text-emerald-100/80 text-sm mt-1">${escapeHtml(settings.institusi)}</p>
+                ${laporanIdentityHtml()}
               </div>
             </div>
             <div class="text-right text-sm">
               <p>Dicetak: ${new Date().toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' })}</p>
               <p>Pengelola: ${escapeHtml(settings.namaPengelola)}</p>
+              ${laporanTahunHtml()}
             </div>
           </div>
         </div>
@@ -3503,8 +3876,8 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
             </div>
             <div class="text-center">
               <p class="text-slate-500 text-xs mb-8">Mengetahui,</p>
-              <p class="font-semibold text-slate-800">${escapeHtml(settings.namaPengelola)}</p>
-              <p class="text-xs text-slate-400">${escapeHtml(settings.institusi)}</p>
+              <p class="font-semibold text-slate-800">${escapeHtml(laporanSignatory().nama)}</p>
+              <p class="text-xs text-slate-400">${escapeHtml(laporanSignatory().jabatan)}</p>
             </div>
           </div>
         </div>
@@ -4259,6 +4632,632 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   /* ==========================================================
      CAPAIAN SISWA — END
      ========================================================== */
+
+  /* ==========================================================
+     AL-QUR'AN MODULE
+     ========================================================== */
+  const quranCache = {}; // { surahNo: { arabic, translation, transliteration, wordByWord, source } }
+  let currentQuranSurah = 1;
+  let wordByWordData = null;
+  let quranWordByWordLoading = false;
+  let quranPrefsLoaded = false;
+
+  /* ---- Preferensi pembacaan (ukuran font, tajwid, perkata) ---- */
+  const QURAN_FONT_MIN = 20, QURAN_FONT_MAX = 44;
+  function getQuranPrefs() {
+    try { return JSON.parse(localStorage.getItem('hifzh_quran_prefs') || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveQuranPrefs(p) { try { localStorage.setItem('hifzh_quran_prefs', JSON.stringify(p)); } catch (e) {} }
+  function quranFontSize() {
+    let fs = Number(getQuranPrefs().font) || 26;
+    return Math.min(QURAN_FONT_MAX, Math.max(QURAN_FONT_MIN, fs));
+  }
+  function quranFontChange(d) {
+    const p = getQuranPrefs();
+    p.font = quranFontSize() + d;
+    saveQuranPrefs(p);
+    renderQuranAyat();
+  }
+  function loadQuranPrefsToUI() {
+    if (quranPrefsLoaded) return;
+    quranPrefsLoaded = true;
+    const p = getQuranPrefs();
+    const t = document.getElementById('show-tajwid');
+    if (t) t.checked = p.tajwid !== false;
+    const wbwChk = document.getElementById('show-word-by-word');
+    if (wbwChk && p.perkata) wbwChk.checked = true;
+    injectTajwidCss();
+    renderTajwidLegend();
+  }
+
+  /* ---- Hukum bacaan tajwid: satu sumber warna untuk CSS + legenda ---- */
+  const TAJWID_RULES = [
+    { cls: 'tj-ham_wasl',            color: '#64748b', name: 'Hamzah Washal',         desc: 'Alif kecil hanya dibaca saat menyambung ayat' },
+    { cls: 'tj-slnt',                color: '#94a3b8', name: 'Huruf Mati',            desc: 'Tanda/huruf kecil tidak dibaca' },
+    { cls: 'tj-laam_shamsiyah',      color: '#64748b', name: 'Lam Syamsiyah',         desc: 'AL + huruf syamsiyah: lam tidak dibaca' },
+    { cls: 'tj-laam_qamariyah',      color: '#ca8a04', name: 'Lam Qamariyah',         desc: 'AL + huruf qamariyah: lam dibaca jelas' },
+    { cls: 'tj-madda_normal',        color: '#2563eb', name: 'Madd Tabi\u2019i',      desc: 'Madd 2 harakat (1 alif)' },
+    { cls: 'tj-madda_permissible',   color: '#7c3aed', name: 'Madd Jaiz',             desc: 'Madd 4\u20135 harakat (dibaca pendek/panjang)' },
+    { cls: 'tj-madda_obligatory',    color: '#be185d', name: 'Madd Wajib',            desc: 'Madd lazim 6 harakat, wajib panjang' },
+    { cls: 'tj-madda_necessary',     color: '#be185d', name: 'Madd Wajib',            desc: 'Madd lazim 6 harakat, wajib panjang' },
+    { cls: 'tj-qalaqah',             color: '#dc2626', name: 'Qalqalah',              desc: 'Getar pada huruf qathbi jalajid (\u0642 \u0637 \u0628 \u062c \u062f)' },
+    { cls: 'tj-ikhafa',              color: '#d97706', name: 'Ikhfa\u2019',           desc: 'Nun mati/tanwin disamarkan pada 15 huruf' },
+    { cls: 'tj-ikhafa_shafawi',      color: '#c026d3', name: 'Ikhfa\u2019 Syafawi',   desc: 'Mim mati bertemu Fa \u2192 dibaca samar' },
+    { cls: 'tj-iqlab',               color: '#0891b2', name: 'Iqlab',                 desc: 'Nun mati/tanwin bertemu Ba \u2192 dibaca Mim' },
+    { cls: 'tj-ghunnah',             color: '#0d9488', name: 'Ghunnah',               desc: 'Dengung 2 harakat pada Nun/Mim bertasydid' },
+    { cls: 'tj-idgham_ghunnah',      color: '#16a34a', name: 'Idgham Bigunnah',       desc: 'Nun mati/tanwin bertemu \u064a \u0646 \u0645 \u0648 (dengan dengung)' },
+    { cls: 'tj-idgham_wo_ghunnah',   color: '#15803d', name: 'Idgham Bilaghun',       desc: 'Nun mati/tanwin bertemu \u0644 \u0631 (tanpa dengung)' },
+    { cls: 'tj-idgham_shafawi',      color: '#65a30d', name: 'Idgham Syafawi',        desc: 'Mim mati bertemu Mim/Ba \u2192 melebur' },
+    { cls: 'tj-idgham_mutajanisayn', color: '#047857', name: 'Idgham Mutajanisain',   desc: 'Dua huruf sejenis bertemu \u2192 melebur' },
+  ];
+  const TAJWID_CLASS_MAP = {};
+  TAJWID_RULES.forEach(r => { TAJWID_CLASS_MAP[r.cls.replace(/^tj-/, '')] = r; });
+
+  let tajwidCssInjected = false;
+  function injectTajwidCss() {
+    if (tajwidCssInjected) return;
+    tajwidCssInjected = true;
+    const style = document.createElement('style');
+    style.id = 'quran-tajwid-css';
+    style.textContent = TAJWID_RULES.map(r => `.${r.cls}{color:${r.color}}`).join('\n');
+    document.head.appendChild(style);
+  }
+
+  /* Markup tajwid API: <tajweed class=ham_wasl>...</tajweed> & <span class=end>1</span> */
+  function tajwidToHtml(text) {
+    if (!text) return '';
+    return text
+      .replace(/<tajweed class="?([\w-]+)"?>/g, (m, c) => `<span class="tj ${TAJWID_CLASS_MAP[c] ? TAJWID_CLASS_MAP[c].cls : ''}">`)
+      .replace(/<\/tajweed>/g, '</span>')
+      .replace(/<span class="?end"?>/g, '<span class="quran-end">');
+  }
+
+  function renderTajwidLegend() {
+    injectTajwidCss();
+    const body = document.getElementById('quran-tajwid-legend-body');
+    if (!body || body.dataset.rendered) return;
+    const unique = TAJWID_RULES.filter((r, i, arr) => arr.findIndex(x => x.name === r.name) === i);
+    body.innerHTML = unique.map(r => `
+      <span class="inline-flex items-center gap-1.5 text-xs rounded-full border px-2.5 py-1 bg-white dark:bg-slate-800" style="border-color:${r.color}66">
+        <span class="tj-legend-dot" style="background:${r.color}"></span>
+        <b style="color:${r.color}">${r.name}</b>
+        <span class="text-slate-500 dark:text-slate-400">${r.desc}</span>
+      </span>
+    `).join('');
+    body.dataset.rendered = '1';
+  }
+  function toggleTajwidLegend() {
+    const el = document.getElementById('quran-tajwid-legend');
+    if (!el) return;
+    renderTajwidLegend();
+    el.classList.toggle('hidden');
+  }
+
+  /* ---- Audio murottal per ayat ---- */
+  const QURAN_RECITERS = [
+    { id: 'ar.alafasy', bitrate: 128, name: 'Misyari Rasyid Al-Afasy' },
+    { id: 'ar.husary', bitrate: 128, name: 'Mahmud Khalil Al-Husary' },
+    { id: 'ar.minshawi', bitrate: 128, name: 'Muhammad Shiddiq Al-Minshawi' },
+    { id: 'ar.shaatree', bitrate: 128, name: 'Abu Bakar Asy-Syathri' },
+    { id: 'ar.muhammadayyoub', bitrate: 128, name: 'Muhammad Ayyub' },
+    { id: 'ar.abdulbasitmurattal', bitrate: 64, name: 'Abdul Basit (Murattal)' },
+  ];
+  let quranAudio = null;
+  const quranAudioState = { playing: false, surah: 0, ayah: 0, single: false };
+
+  function getGlobalAyahNumber(surah, ayah) {
+    let g = 0;
+    for (let i = 1; i < surah; i++) g += (getSurah(i)?.ayahs || 0);
+    return g + ayah;
+  }
+  function quranAudioUrl(surah, ayah) {
+    const rec = QURAN_RECITERS.find(r => r.id === getQuranPrefs().qari) || QURAN_RECITERS[0];
+    return `https://cdn.islamic.network/quran/audio/${rec.bitrate}/${rec.id}/${getGlobalAyahNumber(surah, ayah)}.mp3`;
+  }
+  const pad3 = (x) => String(x).padStart(3, '0');
+
+  function ensureQuranAudio() {
+    if (quranAudio) return;
+    quranAudio = new Audio();
+    quranAudio.preload = 'auto';
+    quranAudio.addEventListener('play', () => { quranAudioState.playing = true; updateQuranPlayerUI(); });
+    quranAudio.addEventListener('pause', () => { quranAudioState.playing = false; updateQuranPlayerUI(); });
+    quranAudio.addEventListener('ended', () => {
+      if (quranAudioState.single) { quranPlayerStop(); return; }
+      const s = getSurah(quranAudioState.surah);
+      const next = quranAudioState.ayah + 1;
+      if (s && next <= s.ayahs) {
+        playAyahAudio(quranAudioState.surah, next);
+        if (currentQuranSurah === quranAudioState.surah) scrollToAyah(next, false);
+      } else {
+        quranPlayerStop();
+        if (s) toast(`Murottal ${s.name} selesai`);
+      }
+    });
+    quranAudio.addEventListener('error', () => {
+      toast('Audio tidak dapat dimuat. Periksa koneksi internet.', 'error');
+      quranAudioState.playing = false;
+      updateQuranPlayerUI();
+    });
+  }
+
+  function playAyahAudio(surah, ayah, single = false) {
+    ensureQuranAudio();
+    quranAudioState.surah = surah;
+    quranAudioState.ayah = ayah;
+    quranAudioState.single = single;
+    const playStart = Date.now(); // untuk mencegah callback lambat menimpa bookmark lebih baru
+    if (!quranAudio.paused) quranAudio.pause();
+    quranAudio.src = quranAudioUrl(surah, ayah);
+    showQuranPlayer(true);
+    updateQuranPlayerUI();
+    quranAudio.play().then(() => {
+      // Tandai posisi: sedang mendengarkan ayat ini (kecuali pengguna sudah memindah posisi setelah menekan play)
+      const p = getQuranPrefs();
+      if (!p.lastRead || (p.lastRead.ts || 0) <= playStart) {
+        p.lastRead = { surah, ayah, ts: Date.now() };
+        saveQuranPrefs(p);
+        if (currentQuranSurah === surah) updateBookmarkButtons(ayah);
+      }
+      highlightPlayingAyah();
+    }).catch(err => {
+      if (err && err.name === 'NotAllowedError') {
+        updateQuranPlayerUI();
+      } else {
+        toast('Gagal memutar audio. Coba qari lain atau periksa koneksi.', 'error');
+      }
+    });
+  }
+
+  function playSurahFromStart() { playAyahAudio(currentQuranSurah, 1); }
+  function playWordAudio(surah, ayah, pos) {
+    try {
+      if (quranAudio && !quranAudio.paused) quranAudio.pause();
+      const a = new Audio(`https://verses.quran.com/wbw/${pad3(surah)}_${pad3(ayah)}_${pad3(pos)}.mp3`);
+      a.play().catch(() => toast('Audio kata tidak dapat dimuat.', 'error'));
+    } catch (e) { toast('Gagal memutar audio kata.', 'error'); }
+  }
+
+  function quranPlayerToggle() {
+    ensureQuranAudio();
+    if (quranAudioState.surah && quranAudio.src && quranAudio.paused && !quranAudio.ended && quranAudio.readyState > 0) {
+      quranAudio.play().catch(() => {});
+    } else if (!quranAudio.paused && quranAudio.src) {
+      quranAudio.pause();
+    } else {
+      playAyahAudio(currentQuranSurah, 1);
+    }
+  }
+  function quranPlayerNext() {
+    const s = getSurah(quranAudioState.surah || currentQuranSurah);
+    if (!s) return;
+    const cur = quranAudioState.surah === s.no ? quranAudioState.ayah : 0;
+    playAyahAudio(s.no, Math.min(s.ayahs, cur + 1));
+  }
+  function quranPlayerPrev() {
+    const s = getSurah(quranAudioState.surah || currentQuranSurah);
+    if (!s) return;
+    const cur = quranAudioState.surah === s.no ? quranAudioState.ayah : s.ayahs + 1;
+    playAyahAudio(s.no, Math.max(1, cur - 1));
+  }
+  function quranPlayerStop() {
+    if (quranAudio) { quranAudio.pause(); quranAudio.removeAttribute('src'); }
+    quranAudioState.playing = false;
+    showQuranPlayer(false);
+    clearPlayingHighlight();
+  }
+  function quranPlayerChangeQari() {
+    const sel = document.getElementById('qp-qari');
+    if (!sel) return;
+    const p = getQuranPrefs();
+    p.qari = sel.value;
+    saveQuranPrefs(p);
+    if (quranAudioState.surah) playAyahAudio(quranAudioState.surah, quranAudioState.ayah, quranAudioState.single);
+  }
+
+  function showQuranPlayer(show) {
+    const bar = document.getElementById('quran-player');
+    if (!bar) return;
+    bar.classList.toggle('hidden', !show);
+    if (show) populateQariSelect();
+  }
+  function populateQariSelect() {
+    const sel = document.getElementById('qp-qari');
+    if (!sel || sel.options.length) return;
+    sel.innerHTML = QURAN_RECITERS.map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+    sel.value = getQuranPrefs().qari || QURAN_RECITERS[0].id;
+  }
+  function updateQuranPlayerUI() {
+    const s = getSurah(quranAudioState.surah);
+    const surahEl = document.getElementById('qp-surah');
+    const ayahEl = document.getElementById('qp-ayah');
+    const playEl = document.getElementById('qp-play');
+    if (!surahEl || !ayahEl || !playEl) return;
+    surahEl.textContent = s ? `${s.name} · ${s.mean}` : '—';
+    ayahEl.textContent = s ? `Ayat ${quranAudioState.ayah} (${s.no}:${quranAudioState.ayah})` : '—';
+    playEl.textContent = quranAudioState.playing ? '⏸' : '▶';
+    highlightPlayingAyah();
+  }
+  function clearPlayingHighlight() {
+    document.querySelectorAll('.quran-playing').forEach(el => el.classList.remove('quran-playing'));
+  }
+  function highlightPlayingAyah() {
+    clearPlayingHighlight();
+    if (!quranAudioState.playing || quranAudioState.surah !== currentQuranSurah) return;
+    const el = document.getElementById('qa-' + quranAudioState.ayah);
+    if (el) el.classList.add('quran-playing');
+  }
+  function scrollToAyah(num, flash) {
+    const el = document.getElementById('qa-' + num);
+    if (!el) return;
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (flash) {
+      el.classList.remove('quran-flash');
+      void el.offsetWidth; // restart animasi
+      el.classList.add('quran-flash');
+      setTimeout(() => el.classList.remove('quran-flash'), 2200);
+    }
+  }
+
+  /* ---- Bookmark ayat terakhir ---- */
+  function bookmarkAyah(num) {
+    const p = getQuranPrefs();
+    p.lastRead = { surah: currentQuranSurah, ayah: num, ts: Date.now() };
+    saveQuranPrefs(p);
+    const s = getSurah(currentQuranSurah);
+    toast(`Ditandai: ${s ? s.name : 'Surah'} ayat ${num} (${currentQuranSurah}:${num})`);
+    updateBookmarkButtons(num);
+  }
+  function updateBookmarkButtons(activeAyah) {
+    const lr = getQuranPrefs().lastRead;
+    document.querySelectorAll('[data-qbm]').forEach(btn => {
+      const num = Number(btn.dataset.qbm);
+      const active = !!(lr && lr.surah === currentQuranSurah && lr.ayah === num);
+      btn.textContent = active ? '🔖' : '📑';
+      btn.classList.toggle('q-bm-active', active);
+    });
+  }
+
+  /* Auto-catat ayat yang sedang dibaca saat menggulir (debounce 700ms) */
+  let quranScrollTimer = null;
+  function trackLastReadAyah() {
+    const detail = document.getElementById('quran-detail-view');
+    if (!detail || detail.classList.contains('hidden')) return;
+    const cards = document.querySelectorAll('#quran-ayat-container > div[data-qayah]');
+    let best = null;
+    cards.forEach(c => {
+      const r = c.getBoundingClientRect();
+      if (r.top <= 140 && r.bottom > 140) best = c;
+    });
+    if (!best) {
+      for (const c of cards) {
+        if (c.getBoundingClientRect().bottom > 140) { best = c; break; }
+      }
+    }
+    if (!best) return;
+    const surah = Number(best.dataset.qsurah), ayah = Number(best.dataset.qayah);
+    const p = getQuranPrefs();
+    if (!p.lastRead || p.lastRead.surah !== surah || p.lastRead.ayah !== ayah) {
+      p.lastRead = { surah, ayah, ts: Date.now() };
+      saveQuranPrefs(p);
+      updateBookmarkButtons(ayah);
+    }
+  }
+  window.addEventListener('scroll', () => {
+    clearTimeout(quranScrollTimer);
+    quranScrollTimer = setTimeout(trackLastReadAyah, 500);
+  }, { passive: true });
+
+  function renderQuranList() {
+    const listEl = document.getElementById('quran-surah-list');
+    if (!listEl) return;
+    const search = (document.getElementById('quran-search')?.value || '').toLowerCase().trim();
+    const filtered = SURAHS.filter(s => {
+      if (!search) return true;
+      return s.name.toLowerCase().includes(search) ||
+             s.mean.toLowerCase().includes(search) ||
+             String(s.no).includes(search);
+    });
+    listEl.innerHTML = filtered.map(s => `
+      <button onclick="openQuranSurah(${s.no})" class="card p-3 text-left hover:border-emerald-300 hover:shadow-md transition flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 flex items-center justify-center font-bold text-sm flex-shrink-0">${s.no}</div>
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-sm text-slate-800 dark:text-slate-100 truncate">${escapeHtml(s.name)}</p>
+          <p class="text-xs text-slate-400 truncate">${escapeHtml(s.mean)} · ${s.ayahs} ayat · ${s.type}</p>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  async function openQuranSurah(n, ayahTarget) {
+    loadQuranPrefsToUI();
+    currentQuranSurah = n;
+    const surah = getSurah(n);
+    if (!surah) return;
+    // Simpan posisi terakhir dibaca (surah; ayat diisi saat mulai membaca/memutar)
+    const prefs = getQuranPrefs();
+    if (!prefs.lastRead || prefs.lastRead.surah !== n) {
+      prefs.lastRead = { surah: n, ayah: 0, ts: Date.now() };
+      saveQuranPrefs(prefs);
+    }
+    document.getElementById('quran-list-view').classList.add('hidden');
+    document.getElementById('quran-detail-view').classList.remove('hidden');
+    document.getElementById('quran-detail-number').textContent = n;
+    document.getElementById('quran-detail-name').textContent = surah.name;
+    document.getElementById('quran-detail-meta').textContent = `${surah.mean} · ${surah.ayahs} ayat · ${surah.type}`;
+    document.getElementById('quran-prev-btn').disabled = n <= 1;
+    document.getElementById('quran-next-btn').disabled = n >= 114;
+    const container = document.getElementById('quran-ayat-container');
+    container.innerHTML = '<p class="text-center text-slate-400 py-8">Memuat ayat...</p>';
+    await fetchQuranData(n);
+    renderQuranAyat();
+    if (ayahTarget) scrollToAyah(ayahTarget, true);
+  }
+
+  /* Sumber utama: api.quran.com — teks uthmani + markup tajwid + terjemahan Kemenag (ID 33) + kata per kata Bahasa Indonesia */
+  async function fetchQuranComVerses(n) {
+    let verses = [], page = 1;
+    while (page && page <= 10) {
+      const res = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${n}?language=id&translations=33&fields=text_uthmani,text_uthmani_tajweed&words=true&word_fields=text_uthmani,translation&per_page=300&page=${page}`);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      verses = verses.concat(json.verses || []);
+      const next = json.pagination && json.pagination.next_page;
+      if (!next) break;
+      page = next;
+    }
+    return verses;
+  }
+
+  function normalizeQuranWord(w) {
+    return {
+      position: w.position || 0,
+      arabic: w.text_uthmani || '',
+      meaning: sanitizeTranslationText((w.translation && w.translation.text) || ''),
+      transliteration: (w.transliteration && w.transliteration.text) || '',
+    };
+  }
+
+  /* Terjemahan Kemenag kadang berisi markup footnote <sup foot_note=...> — bersihkan */
+  function sanitizeTranslationText(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/<sup[^>]*>[\s\S]*?<\/sup>/gi, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  async function fetchQuranData(n) {
+    if (quranCache[n]) return quranCache[n];
+    try {
+      const verses = await fetchQuranComVerses(n);
+      if (verses.length) {
+        const arabic = [], translation = [];
+        const wbw = {};
+        verses.forEach(v => {
+          arabic.push({ number: v.verse_number, text: v.text_uthmani || '', tajweed: v.text_uthmani_tajweed || '', juz: v.juz_number, page: v.page_number });
+          const tr33 = (v.translations || []).find(t => t.resource_id === 33);
+          translation.push({ number: v.verse_number, text: tr33 ? sanitizeTranslationText(tr33.text) : '' });
+          wbw[v.verse_number] = (v.words || []).filter(w => (w.char_type_name || 'word') === 'word').map(normalizeQuranWord);
+        });
+        quranCache[n] = { arabic, translation, transliteration: null, wordByWord: wbw, source: 'quran.com' };
+        return quranCache[n];
+      }
+    } catch (e) {
+      console.warn('api.quran.com gagal, coba fallback alquran.cloud:', e.message);
+    }
+    // Fallback: api.alquran.cloud (tanpa tajwid) — tetap tampil saat quran.com bermasalah
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,id.indonesian,en.transliteration`);
+      const json = await res.json();
+      const editions = json.data || [];
+      const arabic = editions.find(e => e.edition.identifier === 'quran-uthmani')?.ayahs || [];
+      const translation = editions.find(e => e.edition.identifier === 'id.indonesian')?.ayahs || [];
+      const translit = editions.find(e => e.edition.identifier === 'en.transliteration')?.ayahs || [];
+      quranCache[n] = {
+        arabic: arabic.map(a => ({ number: a.numberInSurah, text: a.text, tajweed: '', juz: a.juz, page: a.page })),
+        translation: translation.map(a => ({ number: a.numberInSurah, text: a.text })),
+        transliteration: translit.map(a => ({ number: a.numberInSurah, text: a.text })),
+        wordByWord: null,
+        source: 'alquran.cloud',
+      };
+      return quranCache[n];
+    } catch (e) {
+      console.error('Failed to fetch Quran data:', e);
+      quranCache[n] = { arabic: [], translation: [], transliteration: [], wordByWord: null, source: 'none' };
+      return quranCache[n];
+    }
+  }
+
+  /* Transliterasi (latin) dimuat on-demand dari alquran.cloud saat dicentang */
+  async function fetchTranslit(n) {
+    const data = quranCache[n];
+    if (!data || data.transliteration) return;
+    try {
+      const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/en.transliteration`);
+      const json = await res.json();
+      const ayahs = (json.data && json.data.ayahs) || [];
+      data.transliteration = ayahs.map(a => ({ number: a.numberInSurah, text: a.text }));
+    } catch (e) {
+      data.transliteration = [];
+    }
+    if (currentQuranSurah === n) renderQuranAyat();
+  }
+
+  async function fetchWordByWord(n) {
+    if (quranCache[n]?.wordByWord) return quranCache[n].wordByWord;
+    try {
+      const res = await fetch(`https://api.quran.com/api/v4/verses/by_chapter/${n}?language=id&words=true&word_fields=text_uthmani,translation&per_page=300`);
+      const json = await res.json();
+      const verses = json.verses || [];
+      const result = {};
+      verses.forEach(v => {
+        result[v.verse_number] = (v.words || []).filter(w => (w.char_type_name || 'word') === 'word').map(normalizeQuranWord);
+      });
+      if (!quranCache[n]) quranCache[n] = {};
+      quranCache[n].wordByWord = result;
+      return result;
+    } catch (e) {
+      console.error('Failed to fetch word-by-word:', e);
+      return null;
+    }
+  }
+
+  function renderQuranAyat() {
+    const container = document.getElementById('quran-ayat-container');
+    if (!container || !quranCache[currentQuranSurah]) return;
+    const data = quranCache[currentQuranSurah];
+    const showArabic = document.getElementById('show-arabic')?.checked !== false;
+    const showTranslation = document.getElementById('show-translation')?.checked !== false;
+    const showTranslit = document.getElementById('show-transliteration')?.checked === true;
+    const showWordByWord = document.getElementById('show-word-by-word')?.checked === true;
+    const tajwidChk = document.getElementById('show-tajwid')?.checked !== false;
+    const hasTajweed = !!(data.arabic.length && data.arabic[0].tajweed);
+    const showTajwid = tajwidChk && hasTajweed;
+
+    // Simpan preferensi
+    const p = getQuranPrefs();
+    p.tajwid = tajwidChk; p.perkata = showWordByWord; p.font = quranFontSize();
+    saveQuranPrefs(p);
+
+    if (showTranslit && data.transliteration === null) {
+      container.innerHTML = '<p class="text-center text-slate-400 py-8">Memuat transliterasi...</p>';
+      fetchTranslit(currentQuranSurah);
+      return;
+    }
+
+    if (showWordByWord && !data.wordByWord && !quranWordByWordLoading) {
+      quranWordByWordLoading = true;
+      container.innerHTML = '<p class="text-center text-slate-400 py-8">Memuat terjemahan perkata...</p>';
+      fetchWordByWord(currentQuranSurah).then(() => { quranWordByWordLoading = false; renderQuranAyat(); });
+      return;
+    }
+    quranWordByWordLoading = false;
+
+    const arabic = data.arabic || [];
+    const translation = data.translation || [];
+    const translit = data.transliteration || [];
+    const wbw = data.wordByWord;
+    const fs = quranFontSize();
+    const tlMap = {};
+    translit.forEach(t => { tlMap[t.number] = t.text; });
+
+    if (arabic.length === 0) {
+      container.innerHTML = '<p class="text-center text-slate-400 py-8">Gagal memuat ayat. Periksa koneksi internet lalu buka kembali surah ini.</p>';
+      return;
+    }
+
+    let html = '';
+    if (hasTajweed) {
+      html += `<div class="flex items-center gap-2 mb-2 text-xs text-slate-400">
+        <span class="tj-legend-dot" style="background:#dc2626"></span>
+        <span>Warna hukum bacaan aktif — <button class="underline text-emerald-600 dark:text-emerald-400 font-medium" onclick="toggleTajwidLegend()">lihat keterangan lengkap</button></span>
+        ${!showTajwid ? '<span>(tajwid dimatikan)</span>' : ''}
+      </div>`;
+    } else if (data.source === 'alquran.cloud') {
+      html += `<p class="text-xs text-slate-400 mb-2">Catatan: tajwid tidak tersedia (sumber data terbatas), teks & terjemahan tetap tampil.</p>`;
+    }
+    if (currentQuranSurah !== 1 && currentQuranSurah !== 9) {
+      html += `<p class="font-arabic text-2xl text-center text-emerald-800 dark:text-emerald-300 mb-6 pb-4 border-b border-slate-200 dark:border-slate-700" style="line-height:2.1">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>`;
+    }
+
+    arabic.forEach((a, idx) => {
+      const num = a.number;
+      const tr = translation[idx]?.text || '';
+      const tl = tlMap[num] || '';
+      const words = wbw?.[num] || null;
+      const ayahArabic = (showTajwid && a.tajweed) ? tajwidToHtml(a.tajweed) : escapeHtml(a.text);
+      html += `<div id="qa-${num}" data-qayah="${num}" data-qsurah="${currentQuranSurah}" class="border-b border-slate-100 dark:border-slate-800 pb-3 mb-3 last:border-0">
+        <div class="flex items-center justify-between mb-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full px-2 py-0.5 font-semibold">${currentQuranSurah}:${num}</span>
+            <button class="q-icon-btn" data-qplay="${num}" onclick="playAyahAudio(currentQuranSurah, ${num})" title="Putar audio ayat ini">🔊</button>
+            <button class="q-icon-btn" data-qbm="${num}" onclick="bookmarkAyah(${num})" title="Tandai posisi terakhir dibaca">📑</button>
+          </div>
+          <div class="flex items-center gap-2">
+            ${a.juz ? `<span class="text-xs text-slate-400">Juz ${a.juz} · Hal ${a.page}</span>` : ''}
+          </div>
+        </div>
+        ${showArabic ? `<p class="font-arabic text-right text-emerald-900 dark:text-emerald-200" dir="rtl" style="font-size:${fs}px;line-height:2.2">${ayahArabic}</p>` : ''}
+        ${showWordByWord && words ? `
+          <div class="flex flex-wrap gap-2 justify-end mt-2" dir="rtl">
+            ${words.map(w => `
+              <div class="wbw-chip inline-block text-center bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5" onclick="playWordAudio(${currentQuranSurah}, ${num}, ${w.position || 0})" title="Klik untuk mendengarkan kata ini">
+                <p class="font-arabic text-emerald-900 dark:text-emerald-200" style="font-size:${Math.max(18, fs - 6)}px;line-height:1.9">${escapeHtml(w.arabic)}</p>
+                <p class="text-[11px] leading-tight text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">${escapeHtml(w.meaning || '—')}</p>
+                ${showTranslit && w.transliteration ? `<p class="text-[10px] italic text-slate-400 mt-0.5">${escapeHtml(w.transliteration)}</p>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${showTranslit && tl ? `<p class="text-sm italic text-slate-500 dark:text-slate-400 mt-1">${escapeHtml(tl)}</p>` : ''}
+        ${showTranslation ? `<p class="text-sm text-slate-700 dark:text-slate-300 mt-1">${escapeHtml(tr)}</p>` : ''}
+      </div>`;
+    });
+    container.innerHTML = html;
+    updateBookmarkButtons();
+  }
+
+  function showQuranList() {
+    document.getElementById('quran-list-view').classList.remove('hidden');
+    document.getElementById('quran-detail-view').classList.add('hidden');
+    renderQuranList();
+    updateLastReadCard();
+  }
+
+  function toggleWordByWord() {
+    const chk = document.getElementById('show-word-by-word');
+    if (!chk) return;
+    chk.checked = !chk.checked;
+    renderQuranAyat();
+  }
+
+  function updateLastReadCard() {
+    const card = document.getElementById('quran-last-read');
+    const label = document.getElementById('quran-last-read-label');
+    if (!card || !label) return;
+    const lr = getQuranPrefs().lastRead;
+    const surah = lr && getSurah(lr.surah);
+    if (!surah) { card.classList.add('hidden'); return; }
+    label.textContent = lr.ayah
+      ? `${surah.name} — ayat ${lr.ayah} (${surah.no}:${lr.ayah})`
+      : `${surah.name} (${surah.ayahs} ayat) — Surah ke-${surah.no}`;
+    card.classList.remove('hidden');
+  }
+
+  function resumeLastRead() {
+    const lr = getQuranPrefs().lastRead;
+    if (!lr || !getSurah(lr.surah)) return;
+    openQuranSurah(lr.surah, lr.ayah || undefined);
+  }
+
+  function navigateSurah(dir) {
+    const next = currentQuranSurah + dir;
+    if (next >= 1 && next <= 114) openQuranSurah(next);
+  }
+
+  function setorFromQuran() {
+    const surah = getSurah(currentQuranSurah);
+    if (!surah) return;
+    if (!can('add:setoran')) return toast('Anda tidak punya akses untuk setor', 'error');
+    openSetoranForm({
+      hafizId: '',
+      tanggal: todayISO(),
+      surahNo: currentQuranSurah,
+      ayatFrom: 1,
+      ayatTo: Math.min(5, surah.ayahs),
+      juz: 1,
+      jenis: 'Ziyadah',
+      nilai: '',
+      status: 'TY',
+      catatan: '',
+    });
+  }
+
+  /* ==========================================================
+     AL-QUR'AN MODULE — END
+     ========================================================== */
   const BADGES = [
     { id: 'first_setoran', icon: '🌱', name: 'Langkah Pertama', desc: 'Selesaikan setoran pertama', color: 'emerald', check: (s) => s.totalSetoran >= 1 },
     { id: 'streak_7', icon: '🔥', name: 'Seminggu Konsisten', desc: 'Setoran 7 hari berturut-turut', color: 'orange', check: (s) => s.streak >= 7 },
@@ -4456,6 +5455,9 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     document.getElementById('set-institusi').value = settings.institusi || '';
     const instIdEl = document.getElementById('set-institusi-id');
     if (instIdEl) instIdEl.value = settings.institusiId || 'default';
+    // Identitas lengkap lembaga
+    const idFields = [['set-alamat','alamat'],['set-kota','kota'],['set-telepon','telepon'],['set-email','email'],['set-website','website'],['set-tahun','tahunPelajaran'],['set-kepala','kepala']];
+    idFields.forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.value = settings[key] || ''; });
     renderLogoPreview();
     const syncToggle = document.getElementById('set-sync-toggle');
     if (syncToggle) syncToggle.checked = !!settings.supabaseSync;
@@ -4466,22 +5468,37 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     const institusiEl = document.getElementById('set-institusi');
     const instIdWrap = document.getElementById('set-institusi-id-wrap');
     const saveBtn = document.getElementById('set-save');
-    if (u && u.role === 'siswa' || u && u.role === 'ortu') {
+    // Kartu Hak Akses: hanya admin
+    const permCard = document.getElementById('perm-card');
+    if (permCard) permCard.style.display = (u && u.role === 'admin') ? '' : 'none';
+    if (u && u.role === 'admin') renderPermissions();
+    // Konfigurasi Koneksi Supabase: hanya admin
+    const connWrap = document.getElementById('set-conn-config');
+    if (connWrap) connWrap.style.display = (u && u.role === 'admin') ? '' : 'none';
+    const connUrlEl = document.getElementById('set-conn-url');
+    const connKeyEl = document.getElementById('set-conn-key');
+    if (connUrlEl) connUrlEl.value = settings.supabaseUrl || '';
+    if (connKeyEl) connKeyEl.value = settings.supabaseAnonKey || '';
+    updateConnHint();
+    if (u && (u.role === 'siswa' || u.role === 'ortu')) {
       // Siswa/Ortu: view-only (disabled)
-      if (namaEl) { namaEl.disabled = true; namaEl.classList.add('opacity-60', 'cursor-not-allowed'); }
-      if (institusiEl) { institusiEl.disabled = true; institusiEl.classList.add('opacity-60', 'cursor-not-allowed'); }
+      [namaEl, institusiEl, ...idFields.map(([id]) => document.getElementById(id))].forEach(el => {
+        if (el) { el.disabled = true; el.classList.add('opacity-60', 'cursor-not-allowed'); }
+      });
       if (instIdWrap) instIdWrap.style.display = 'none';
       if (saveBtn) saveBtn.style.display = 'none';
     } else if (u && u.role === 'pengajar') {
-      // Pengajar: can edit Nama Pengelola & Institusi, but NOT ID Institusi (admin only)
-      if (namaEl) { namaEl.disabled = false; namaEl.classList.remove('opacity-60', 'cursor-not-allowed'); }
-      if (institusiEl) { institusiEl.disabled = false; institusiEl.classList.remove('opacity-60', 'cursor-not-allowed'); }
+      // Pengajar: can edit identity fields, but NOT ID Institusi (admin only)
+      [namaEl, institusiEl, ...idFields.map(([id]) => document.getElementById(id))].forEach(el => {
+        if (el) { el.disabled = false; el.classList.remove('opacity-60', 'cursor-not-allowed'); }
+      });
       if (instIdWrap) instIdWrap.style.display = 'none'; // hide ID Institusi (admin only)
       if (saveBtn) saveBtn.style.display = '';
     } else {
       // Admin: full access
-      if (namaEl) { namaEl.disabled = false; namaEl.classList.remove('opacity-60', 'cursor-not-allowed'); }
-      if (institusiEl) { institusiEl.disabled = false; institusiEl.classList.remove('opacity-60', 'cursor-not-allowed'); }
+      [namaEl, institusiEl, ...idFields.map(([id]) => document.getElementById(id))].forEach(el => {
+        if (el) { el.disabled = false; el.classList.remove('opacity-60', 'cursor-not-allowed'); }
+      });
       if (instIdWrap) instIdWrap.style.display = '';
       if (saveBtn) saveBtn.style.display = '';
     }
@@ -4578,26 +5595,39 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   }
 
   /* ==========================================================
-     DATA MASTER
+     DATA MASTER — CRUD Tingkatan & Kelas
      ========================================================== */
   function renderDataMaster() {
-    // Render list of levels with their classes
+    // Render list of levels with their classes (dengan tombol edit/hapus & kelola kelas)
     const listEl = document.getElementById('datamaster-list');
     if (listEl) {
       listEl.innerHTML = LEVELS.map(l => `
-        <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4">
-          <div class="flex items-start justify-between">
-            <div>
+        <div class="border border-slate-200 dark:border-slate-700 rounded-lg p-4" data-level-id="${escapeHtml(l.id)}">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
               <h4 class="font-bold text-slate-800 dark:text-slate-100">${escapeHtml(l.nama)}</h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(l.deskripsi)}</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(l.deskripsi) || '<span class="italic">Tanpa deskripsi</span>'}</p>
             </div>
-            <span class="badge ${l.kelas.length > 0 ? 'badge-ziyadah' : 'badge-murajaah'}">${l.kelas.length > 0 ? l.kelas.length + ' kelas' : 'Tanpa kelas'}</span>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="badge ${l.kelas.length > 0 ? 'badge-ziyadah' : 'badge-murajaah'}">${l.kelas.length > 0 ? l.kelas.length + ' kelas' : 'Tanpa kelas'}</span>
+              <button class="q-icon-btn" title="Edit tingkatan" onclick="dmOpenLevelModal('${escapeHtml(l.id)}')" style="background:#f1f5f9;border:1px solid #e2e8f0;">✏️</button>
+              <button class="q-icon-btn" title="Hapus tingkatan" onclick="dmDeleteLevel('${escapeHtml(l.id)}')" style="background:#fef2f2;border:1px solid #fecaca;">🗑️</button>
+            </div>
           </div>
-          ${l.kelas.length > 0 ? `
-            <div class="mt-3 flex flex-wrap gap-2">
-              ${l.kelas.map(k => `<span class="px-3 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-semibold">Kelas ${escapeHtml(k)}</span>`).join('')}
-            </div>
-          ` : '<p class="mt-3 text-xs text-slate-400 italic">Tingkatan ini tidak memiliki pembagian kelas (umum/mahasantri).</p>'}
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            ${l.kelas.map(k => `
+              <span class="inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-semibold">
+                Kelas ${escapeHtml(k)}
+                <button class="w-4 h-4 rounded-full bg-emerald-200 dark:bg-emerald-800 text-emerald-800 dark:text-emerald-200 hover:bg-red-500 hover:text-white flex items-center justify-center text-[10px] leading-none transition" title="Hapus kelas ${escapeHtml(k)}" onclick="dmRemoveKelas('${escapeHtml(l.id)}', '${escapeHtml(k)}')">✕</button>
+              </span>
+            `).join('')}
+            <span class="inline-flex items-center gap-1">
+              <input type="text" id="dm-kelas-input-${escapeHtml(l.id)}" placeholder="+ kelas" maxlength="12"
+                class="input !w-20 !py-1 !px-2 !text-xs !rounded-full text-center"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();dmAddKelas('${escapeHtml(l.id)}');}" />
+              <button class="q-icon-btn" title="Tambah kelas" onclick="dmAddKelas('${escapeHtml(l.id)}')" style="background:#ecfdf5;border:1px solid #a7f3d0;">＋</button>
+            </span>
+          </div>
         </div>
       `).join('');
     }
@@ -4618,6 +5648,138 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
         </div>
       `).join('');
     }
+  }
+
+  /* ---- CRUD: Tingkatan ---- */
+  function dmOpenLevelModal(levelId) {
+    const u = getCurrentUser();
+    if (!u || !['admin','pengajar'].includes(u.role)) return toast('Hanya admin/pengajar yang dapat mengubah data master','error');
+    const editing = levelId ? getLevel(levelId) : null;
+    openModal(`
+      <div class="p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h3 class="text-lg font-bold text-slate-800">${editing ? '✏️ Edit Tingkatan' : '➕ Tambah Tingkatan'}</h3>
+          <button class="text-slate-400 hover:text-slate-600" onclick="closeModal()">✕</button>
+        </div>
+        <form id="dm-level-form" class="space-y-4">
+          <div>
+            <label class="label">Nama Tingkatan *</label>
+            <input type="text" id="dm-nama" class="input" required maxlength="40" placeholder="misal: SMP Tholib" value="${editing ? escapeHtml(editing.nama) : ''}" />
+          </div>
+          <div>
+            <label class="label">Deskripsi</label>
+            <input type="text" id="dm-deskripsi" class="input" maxlength="60" placeholder="misal: SMP Tholib (Putra)" value="${editing ? escapeHtml(editing.deskripsi) : ''}" />
+          </div>
+          <div>
+            <label class="label">Daftar Kelas</label>
+            <input type="text" id="dm-kelas" class="input" placeholder="misal: 7, 8, 9 (pisahkan dengan koma, kosongkan jika tanpa kelas)" value="${editing ? escapeHtml(editing.kelas.join(', ')) : ''}" />
+            <p class="text-xs text-slate-400 mt-1">Kelas bisa juga ditambah/dihapus nanti langsung di kartu tingkatan.</p>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+            <button type="submit" class="btn btn-primary">💾 Simpan</button>
+          </div>
+        </form>
+      </div>
+    `);
+    document.getElementById('dm-level-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nama = document.getElementById('dm-nama').value.trim();
+      const deskripsi = document.getElementById('dm-deskripsi').value.trim();
+      const kelas = document.getElementById('dm-kelas').value.split(',').map(s => s.trim()).filter(Boolean);
+      if (!nama) return toast('Nama tingkatan wajib diisi','error');
+      // Cegah nama tingkatan ganda
+      if (LEVELS.some(l => l.nama.toLowerCase() === nama.toLowerCase() && (!editing || l.id !== editing.id))) {
+        return toast('Tingkatan dengan nama itu sudah ada','error');
+      }
+      if (editing) {
+        const before = { nama: editing.nama, deskripsi: editing.deskripsi, kelas: [...editing.kelas] };
+        editing.nama = nama; editing.deskripsi = deskripsi; editing.kelas = kelas.map(String);
+        saveLevels();
+        logAudit('update', 'settings', editing.id, `Tingkatan: ${nama}`, before, { nama, deskripsi, kelas: editing.kelas });
+        toast('Tingkatan diperbarui & tersimpan');
+      } else {
+        const newLevel = { id: uid(), nama, deskripsi, kelas: kelas.map(String) };
+        LEVELS.push(newLevel);
+        saveLevels();
+        logAudit('create', 'settings', newLevel.id, `Tingkatan: ${nama}`, null, newLevel);
+        toast('Tingkatan baru ditambahkan');
+      }
+      closeModal();
+    });
+    setTimeout(() => document.getElementById('dm-nama')?.focus(), 50);
+  }
+
+  function dmDeleteLevel(levelId) {
+    const u = getCurrentUser();
+    if (!u || !['admin','pengajar'].includes(u.role)) return toast('Hanya admin/pengajar yang dapat mengubah data master','error');
+    const l = getLevel(levelId);
+    if (!l) return;
+    if (LEVELS.length <= 1) return toast('Minimal harus ada 1 tingkatan','error');
+    const affected = state.hafiz.filter(h => h.level === levelId);
+    const umumExists = LEVELS.some(x => x.id !== levelId);
+    let msg = `Hapus tingkatan "${l.nama}" beserta ${l.kelas.length} kelasnya?`;
+    if (affected.length > 0) {
+      msg += `\n\n⚠️ ${affected.length} hafizh masih memakai tingkatan ini.`;
+      if (umumExists) msg += ' Hafizh tersebut akan dipindahkan ke tingkatan "Umum" (atau tingkatan pertama yang tersisa).';
+    }
+    if (!confirm(msg)) return;
+    // Pindahkan hafizh yang memakai tingkatan ini
+    if (affected.length > 0) {
+      const fallback = LEVELS.find(x => x.id === 'umum' && x.id !== levelId) || LEVELS.find(x => x.id !== levelId);
+      if (fallback) affected.forEach(h => { h.level = fallback.id; });
+      saveState();
+    }
+    LEVELS = LEVELS.filter(x => x.id !== levelId);
+    saveLevels();
+    logAudit('delete', 'settings', levelId, `Tingkatan: ${l.nama}`, { nama: l.nama, kelas: l.kelas }, null);
+    toast(`Tingkatan "${l.nama}" dihapus`);
+  }
+
+  /* ---- CRUD: Kelas dalam tingkatan ---- */
+  function dmAddKelas(levelId) {
+    const u = getCurrentUser();
+    if (!u || !['admin','pengajar'].includes(u.role)) return toast('Hanya admin/pengajar yang dapat mengubah data master','error');
+    const l = getLevel(levelId);
+    if (!l) return;
+    const input = document.getElementById(`dm-kelas-input-${levelId}`);
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return toast('Tulis nama/tingkat kelas dulu (misal: 9)','error');
+    if (l.kelas.some(k => k.toLowerCase() === val.toLowerCase())) return toast(`Kelas "${val}" sudah ada di ${l.nama}`,'error');
+    l.kelas.push(val);
+    saveLevels();
+    logAudit('update', 'settings', l.id, `Tingkatan: ${l.nama}`, { kelas: [...l.kelas].slice(0,-1) }, { kelas: [...l.kelas] });
+    toast(`Kelas "${val}" ditambahkan ke ${l.nama}`);
+  }
+
+  function dmRemoveKelas(levelId, kelasVal) {
+    const u = getCurrentUser();
+    if (!u || !['admin','pengajar'].includes(u.role)) return toast('Hanya admin/pengajar yang dapat mengubah data master','error');
+    const l = getLevel(levelId);
+    if (!l) return;
+    const affected = state.hafiz.filter(h => h.level === levelId && h.kelas === kelasVal);
+    let msg = `Hapus "Kelas ${kelasVal}" dari ${l.nama}?`;
+    if (affected.length > 0) msg += `\n\n⚠️ ${affected.length} hafizh masih di kelas ini — kolom kelas mereka akan dikosongkan.`;
+    if (!confirm(msg)) return;
+    if (affected.length > 0) {
+      affected.forEach(h => { h.kelas = ''; });
+      saveState();
+    }
+    l.kelas = l.kelas.filter(k => k !== kelasVal);
+    saveLevels();
+    logAudit('update', 'settings', l.id, `Tingkatan: ${l.nama}`, { kelas: [...l.kelas, kelasVal] }, { kelas: [...l.kelas] });
+    toast(`Kelas "${kelasVal}" dihapus dari ${l.nama}`);
+  }
+
+  function dmResetDefaults() {
+    const u = getCurrentUser();
+    if (!u || !['admin','pengajar'].includes(u.role)) return toast('Hanya admin/pengajar yang dapat mengubah data master','error');
+    if (!confirm('Kembalikan daftar tingkatan & kelas ke bawaan aplikasi? Perubahan yang pernah Anda buat akan hilang (data hafizh tidak terpengaruh).')) return;
+    LEVELS = JSON.parse(JSON.stringify(DEFAULT_LEVELS));
+    saveLevels();
+    logAudit('update', 'settings', 'datamaster', 'Data Master (reset default)', null, { total: LEVELS.length });
+    toast('Data master dikembalikan ke bawaan');
   }
 
   /* ==========================================================
@@ -4665,6 +5827,21 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
       document.getElementById('user-name').textContent = 'Tamu';
       document.getElementById('user-avatar').textContent = '?';
       document.getElementById('user-role').textContent = '';
+    }
+    updateIdentityDisplays();
+  }
+
+  /* ==========================================================
+     IDENTITY DISPLAY — tampilkan identitas lembaga di login & sidebar
+     ========================================================== */
+  function updateIdentityDisplays() {
+    const inst = (settings.institusi || '').trim();
+    const sideEl = document.getElementById('sidebar-inst');
+    if (sideEl) sideEl.textContent = inst || 'Sistem Setoran Hapalan';
+    const loginEl = document.getElementById('login-inst');
+    if (loginEl) {
+      const city = (settings.kota || '').trim();
+      loginEl.textContent = inst ? (city ? `${inst} — ${city}` : inst) : '';
     }
   }
 
@@ -4942,6 +6119,135 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   }
 
   /* ==========================================================
+     COLOR THEME — pemilihan warna tampilan (6 preset)
+     ========================================================== */
+  const COLOR_THEMES = [
+    { id: 'zamrud', nama: 'Hijau Zamrud',  main: '#065f46', mainH: '#047857', deep: '#064e3b', deeper: '#022c22', bright: '#10b981', soft: '#34d399', chip: '#ecfdf5', ring: 'rgba(16,185,129,.35)' },
+    { id: 'tosca',  nama: 'Hijau Tosca',   main: '#0f766e', mainH: '#0d9488', deep: '#134e4a', deeper: '#042f2e', bright: '#14b8a6', soft: '#5eead4', chip: '#f0fdfa', ring: 'rgba(20,184,166,.35)' },
+    { id: 'biru',   nama: 'Biru Samudra',  main: '#1d4ed8', mainH: '#2563eb', deep: '#1e3a8a', deeper: '#172554', bright: '#3b82f6', soft: '#93c5fd', chip: '#eff6ff', ring: 'rgba(59,130,246,.35)' },
+    { id: 'nilam',  nama: 'Nilam',         main: '#4338ca', mainH: '#4f46e5', deep: '#312e81', deeper: '#1e1b4b', bright: '#6366f1', soft: '#a5b4fc', chip: '#eef2ff', ring: 'rgba(99,102,241,.35)' },
+    { id: 'ungu',   nama: 'Ungu Timur',    main: '#7e22ce', mainH: '#9333ea', deep: '#581c87', deeper: '#3b0764', bright: '#a855f7', soft: '#d8b4fe', chip: '#faf5ff', ring: 'rgba(168,85,247,.35)' },
+    { id: 'marun',  nama: 'Merah Marun',   main: '#9f1239', mainH: '#be123c', deep: '#881337', deeper: '#4c0519', bright: '#f43f5e', soft: '#fda4af', chip: '#fff1f2', ring: 'rgba(244,63,94,.35)' },
+  ];
+  function applyColorTheme(themeId, silent) {
+    const t = COLOR_THEMES.find(x => x.id === themeId) || COLOR_THEMES[0];
+    const root = document.documentElement;
+    root.style.setProperty('--t-main', t.main);
+    root.style.setProperty('--t-main-h', t.mainH);
+    root.style.setProperty('--t-deep', t.deep);
+    root.style.setProperty('--t-deeper', t.deeper);
+    root.style.setProperty('--t-bright', t.bright);
+    root.style.setProperty('--t-soft', t.soft);
+    root.style.setProperty('--t-chip', t.chip);
+    root.style.setProperty('--t-ring', t.ring);
+    root.setAttribute('data-ct', t.id);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t.deep);
+    settings.colorTheme = t.id;
+    saveSettings();
+    renderColorThemeOptions();
+    if (!silent) toast(`Tema warna: ${t.nama}`);
+  }
+  function renderColorThemeOptions() {
+    const grid = document.getElementById('color-theme-grid');
+    if (!grid) return;
+    grid.innerHTML = COLOR_THEMES.map(t => `
+      <button class="ct-swatch ${settings.colorTheme === t.id ? 'active' : ''}" data-ct-id="${t.id}" onclick="applyColorTheme('${t.id}')" title="${t.nama}">
+        <span class="ct-dot" style="background:linear-gradient(135deg, ${t.deep}, ${t.main});"></span>
+        <span class="ct-dot" style="background:${t.bright};"></span>
+        <span class="ct-dot" style="background:#d4af37;"></span>
+        <span class="text-xs font-semibold truncate">${t.nama}</span>
+      </button>
+    `).join('');
+  }
+
+  /* ==========================================================
+     HAK AKSES PENGGUNA — matriks izin menu per peran
+     ========================================================== */
+  const PERM_ROLES = ['admin', 'pengajar', 'siswa', 'ortu'];
+  const PERM_ROLE_LABELS = { admin: 'Admin', pengajar: 'Pengajar', siswa: 'Siswa', ortu: 'Ortu' };
+  // Urutan: [admin, pengajar, siswa, ortu] — 1 = boleh, 0 = tidak
+  const DEFAULT_VIEW_ACCESS = {
+    dashboard:  [1, 1, 1, 1],
+    hafiz:      [1, 1, 0, 0],
+    setoran:    [1, 1, 1, 1],
+    laporan:    [1, 1, 1, 1],
+    capaian:    [1, 1, 1, 1],
+    quran:      [1, 1, 1, 1],
+    datamaster: [1, 1, 0, 0],
+    gamifikasi: [1, 1, 1, 1],
+    kalender:   [1, 1, 1, 1],
+    audit:      [1, 0, 0, 0],
+    chat:       [1, 1, 0, 1],
+    pengguna:   [1, 0, 0, 0],
+    pengaturan: [1, 1, 1, 1],
+  };
+  const PERM_VIEW_LABELS = {
+    dashboard: 'Dashboard', hafiz: 'Data Hafizh', setoran: 'Setoran Hapalan', laporan: 'Laporan',
+    capaian: 'Capaian Siswa', quran: "Al-Qur'an Digital", datamaster: 'Data Master', gamifikasi: 'Gamifikasi',
+    kalender: 'Kalender', audit: 'Audit Log', chat: 'Chat', pengguna: 'Manajemen Pengguna', pengaturan: 'Pengaturan',
+  };
+  function getViewAccess(view) {
+    const base = DEFAULT_VIEW_ACCESS[view] || [1, 1, 1, 1];
+    const out = {};
+    PERM_ROLES.forEach((r, i) => {
+      if (r === 'admin') { out.admin = true; return; }
+      let v = !!base[i];
+      const saved = settings.permissions && settings.permissions[r];
+      if (saved && typeof saved[view] === 'boolean') v = saved[view];
+      out[r] = v;
+    });
+    return out;
+  }
+  function renderPermissions() {
+    const tbody = document.getElementById('perm-table-body');
+    if (!tbody) return;
+    const acc = settings.permissions || {};
+    tbody.innerHTML = Object.keys(DEFAULT_VIEW_ACCESS).map(view => {
+      const a = getViewAccess(view);
+      return `
+        <tr>
+          <td class="px-3 py-2.5 font-medium text-slate-700 dark:text-slate-200">${PERM_VIEW_LABELS[view] || view}</td>
+          ${PERM_ROLES.map(r => `
+            <td class="px-2 py-2.5 text-center">
+              <input type="checkbox" id="perm-${view}-${r}" class="w-4 h-4 accent-emerald-600 cursor-pointer" ${a[r] ? 'checked' : ''} ${r === 'admin' ? 'disabled' : ''} />
+            </td>
+          `).join('')}
+        </tr>
+      `;
+    }).join('');
+  }
+  function savePermissions() {
+    const u = getCurrentUser();
+    if (!u || u.role !== 'admin') return toast('Hanya admin yang dapat mengubah hak akses','error');
+    const before = JSON.parse(JSON.stringify(settings.permissions || {}));
+    const perms = {};
+    PERM_ROLES.forEach(r => {
+      if (r === 'admin') return;
+      perms[r] = {};
+      Object.keys(DEFAULT_VIEW_ACCESS).forEach(view => {
+        const cb = document.getElementById(`perm-${view}-${r}`);
+        if (cb) perms[r][view] = cb.checked;
+      });
+    });
+    settings.permissions = perms;
+    saveSettings();
+    logAudit('update', 'settings', 'permissions', 'Hak Akses Pengguna', before, perms);
+    applyRoleVisibility();
+    toast('Hak akses disimpan — menu per peran diperbarui');
+  }
+  function resetPermissions() {
+    const u = getCurrentUser();
+    if (!u || u.role !== 'admin') return toast('Hanya admin yang dapat mengubah hak akses','error');
+    if (!confirm('Kembalikan semua hak akses ke bawaan aplikasi?')) return;
+    settings.permissions = null;
+    saveSettings();
+    renderPermissions();
+    applyRoleVisibility();
+    toast('Hak akses dikembalikan ke default','info');
+  }
+
+  /* ==========================================================
      EXPORT LAPORAN KE PDF
      ========================================================== */
   function exportLaporanPDF() {
@@ -5084,6 +6390,9 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
   document.getElementById('capaian-hafiz')?.addEventListener('change', renderCapaian);
   document.getElementById('capaian-jenis')?.addEventListener('change', renderCapaian);
 
+  // Al-Qur'an search
+  document.getElementById('quran-search')?.addEventListener('input', renderQuranList);
+
   // Kalender navigation
   document.getElementById('kal-prev')?.addEventListener('click', () => {
     kalenderCurrentDate = new Date(kalenderCurrentDate.getFullYear(), kalenderCurrentDate.getMonth() - 1, 1);
@@ -5145,6 +6454,14 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
     if (u.role === 'siswa' || u.role === 'ortu') return toast('Anda tidak punya akses untuk mengubah pengaturan','error');
     settings.namaPengelola = document.getElementById('set-nama').value.trim() || 'Ustadz';
     settings.institusi = document.getElementById('set-institusi').value.trim() || 'Halaqah Al-Qur\'an';
+    // Identitas lengkap lembaga
+    settings.alamat = document.getElementById('set-alamat')?.value.trim() || '';
+    settings.kota = document.getElementById('set-kota')?.value.trim() || '';
+    settings.telepon = document.getElementById('set-telepon')?.value.trim() || '';
+    settings.email = document.getElementById('set-email')?.value.trim() || '';
+    settings.website = document.getElementById('set-website')?.value.trim() || '';
+    settings.tahunPelajaran = document.getElementById('set-tahun')?.value.trim() || '';
+    settings.kepala = document.getElementById('set-kepala')?.value.trim() || '';
     // Hanya admin yang bisa ganti ID Institusi
     if (u.role === 'admin') {
       const newInstId = (document.getElementById('set-institusi-id')?.value || 'default').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 50) || 'default';
@@ -5153,8 +6470,20 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
         toast('ID Institusi berubah. Klik "Download dari Cloud" untuk ambil data institusi ini.', 'info');
       }
     }
-    saveSettings(); refreshUserBadge();
-    toast('Pengaturan disimpan');
+    saveSettings(); refreshUserBadge(); updateIdentityDisplays();
+    logAudit('update', 'settings', 'identity', 'Identitas Lembaga', null, { institusi: settings.institusi, kota: settings.kota });
+    toast('Identitas lembaga disimpan');
+  });
+  // Hak akses pengguna
+  document.getElementById('perm-save')?.addEventListener('click', savePermissions);
+  document.getElementById('perm-reset')?.addEventListener('click', resetPermissions);
+  // Koneksi Supabase
+  document.getElementById('set-conn-save')?.addEventListener('click', saveConnectionFromForm);
+  document.getElementById('set-conn-reset')?.addEventListener('click', resetConnectionToDefault);
+  document.getElementById('set-conn-eye')?.addEventListener('click', () => {
+    const keyEl = document.getElementById('set-conn-key');
+    if (!keyEl) return;
+    keyEl.type = keyEl.type === 'password' ? 'text' : 'password';
   });
   document.getElementById('set-logo').addEventListener('change', (e) => {
     if (e.target.files[0]) handleLogoUpload(e.target.files[0]);
@@ -5297,6 +6626,9 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
      ========================================================== */
   applyTheme(settings.theme || 'light');
   applyLanguage(settings.lang || 'id');
+  loadLevels(); populateLevelSelects();
+  applyColorTheme(settings.colorTheme || 'zamrud', true);
+  updateConnHint();
   refreshUserBadge();
   updateAppLogo();
 
@@ -5316,6 +6648,7 @@ Aisyah Nur Hidayah,Al-Kahf,1,10,15,Ziyadah,88,TY,2026-10-19,Hafalan kuat</pre>
 
   // Jika user sudah login (currentUserId masih valid), langsung ke dashboard
   if (getCurrentUser()) {
+    hideLogin(); // sembunyikan overlay login saat reload dengan sesi aktif
     applyRoleVisibility();
     refreshHafizSelects();
     setView('dashboard');
