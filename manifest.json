@@ -1,0 +1,51 @@
+{
+  "id": "./",
+  "name": "Hifzhul Qur'an — Sistem Setoran Hapalan",
+  "short_name": "Hifzh Qur",
+  "description": "Sistem pencatatan setoran hapalan Al Qur'an: multi-role, jadwal sholat otomatis, Al-Qur'an murottal & tafsir, gamifikasi, laporan.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#022c22",
+  "theme_color": "#064e3b",
+  "categories": ["education", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jadwal Sholat & Imsak",
+      "short_name": "Sholat",
+      "description": "Jadwal sholat hari ini & hitung mundur Imsak",
+      "url": "./#sholat",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Baca Al-Qur'an",
+      "short_name": "Al-Qur'an",
+      "description": "Terjemahan, tajwid, tafsir & murottal",
+      "url": "./#quran",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Catat Setoran",
+      "short_name": "Setoran",
+      "description": "Catat setoran hapalan santri",
+      "url": "./#setoran",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Pengaturan",
+      "short_name": "Pengaturan",
+      "description": "Tema warna, preferensi & backup",
+      "url": "./#pengaturan",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
